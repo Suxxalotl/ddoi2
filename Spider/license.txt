@@ -1,0 +1,11 @@
+Model Information:
+* title:	Spider
+* source:	https://sketchfab.com/3d-models/spider-02c38c58a02a490f8a6ff06a9c9da785
+* author:	Zeena (https://sketchfab.com/zhangyujie258)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Spider" (https://sketchfab.com/3d-models/spider-02c38c58a02a490f8a6ff06a9c9da785) by Zeena (https://sketchfab.com/zhangyujie258) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

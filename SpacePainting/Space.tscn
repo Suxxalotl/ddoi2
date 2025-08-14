@@ -1,0 +1,137 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://Spatial.gd" type="Script" id=1]
+
+[sub_resource type="BoxShape" id=2]
+
+[sub_resource type="CubeMesh" id=3]
+
+[sub_resource type="Animation" id=4]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Henry:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( -64.2703, 13.4117, 4.86771 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Jake:translation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( 2.30639, 10.5471, -1.8259 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Spatial:translation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( -10.7919, 32.7886, 59.5864 ) ]
+}
+
+[sub_resource type="Animation" id=5]
+resource_name = "floating"
+length = 30.0
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Henry:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 2.6, 4, 7, 9, 11.2, 13, 14, 15.9, 17, 18.1, 19.1, 20.1, 22.1, 23.4, 25.1, 26, 26.8, 27.5, 28.2, 28.9 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, 2.10128, 63.456 ), Vector3( -34.2773, 22.3139, 42.1088 ), Vector3( -64.27, 40, 4.868 ), Vector3( -1.52478, 4.70599, -57.8778 ), Vector3( 45.832, 20, -47.166 ), Vector3( 52.4687, 20, -25.1367 ), Vector3( 54.0364, 17.0931, -16.2544 ), Vector3( 45.3932, 18.4147, 4.52247 ), Vector3( 52.3836, 12.7973, 21.391 ), Vector3( 47.443, 12.7973, 27.4212 ), Vector3( 40.778, 19.3663, 27.4212 ), Vector3( 31.5595, 23.5649, 27.4212 ), Vector3( 22.3849, 28.1992, 30.7206 ), Vector3( -29.8573, 28.1992, 5.89626 ), Vector3( -26.9591, 11.233, -18.6481 ), Vector3( -9.47028, 11.233, -12.7177 ), Vector3( -0.158031, 10.7048, -8.08515 ), Vector3( 6.07821, 8.65239, -0.646248 ), Vector3( 10.9152, 8.65239, 4.9412 ), Vector3( 13.8356, 10.7809, 7.75852 ), Vector3( 10.7996, 12.5217, 12.7762 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Jake:translation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 1, 3, 4, 5, 5.5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15.2, 16, 17, 21, 23, 25, 28.1, 29 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, 7.77942, 0 ), Vector3( 2.30639, 10.5471, -1.8259 ), Vector3( 4.07819, 14.6333, -3.97674 ), Vector3( 7.68343, 14.397, -5.73617 ), Vector3( 10.51, 12.6371, -6.4361 ), Vector3( 13.4395, 12.1008, -4.63553 ), Vector3( 16.369, 11.5644, -1.02308 ), Vector3( 16.454, 15.2743, 1.34284 ), Vector3( 14.8948, 18.9442, 4.0507 ), Vector3( 10.8666, 22.6401, 9.23562 ), Vector3( 6.78812, 25.7837, 11.4845 ), Vector3( 1.20926, 29.8191, 14.7269 ), Vector3( -10.3847, 24.2733, 17.9363 ), Vector3( -17.5689, 20.6954, 15.0148 ), Vector3( -27.935, 15, 12.482 ), Vector3( -34.8095, 8, 6.374 ), Vector3( -25.5586, 16.2216, -7.85314 ), Vector3( -9.02096, 7.6434, -11.2817 ), Vector3( 8.93072, 25.2156, 13.1138 ), Vector3( 17.0459, 28.9554, 3.53407 ), Vector3( 6.09717, 19.5364, -10.2357 ), Vector3( -2.48316, 8.28664, -10.6988 ), Vector3( -4.68437, 4.40649, -0.823881 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Spatial:translation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 1, 2, 4, 6, 8, 9.9 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, 38.8855, 64.9463 ), Vector3( -10.7919, 32.7886, 59.5864 ), Vector3( 15.536, 40, 44.838 ), Vector3( -8.24089, 43.809, 29.7874 ), Vector3( -4.085, 35, 17.594 ), Vector3( 21.6753, 43.4443, 7.09502 ), Vector3( -10.3148, 54.6909, -1.95649 ) ]
+}
+
+[sub_resource type="CubeMesh" id=6]
+
+[sub_resource type="CubeMesh" id=7]
+
+[sub_resource type="CubeMesh" id=8]
+
+[node name="Spatial" type="Spatial"]
+script = ExtResource( 1 )
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="StaticBody" type="StaticBody" parent="."]
+transform = Transform( 148.718, 0, 0, 0, 1.40923, 0, 0, 0, 148.718, 0, 0, 0 )
+
+[node name="CollisionShape" type="CollisionShape" parent="StaticBody"]
+shape = SubResource( 2 )
+
+[node name="MeshInstance" type="MeshInstance" parent="StaticBody"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00371597, 0.123739, 0.000445281 )
+mesh = SubResource( 3 )
+material/0 = null
+
+[node name="Camera" type="Camera" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.82349, 4.34966 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/RESET = SubResource( 4 )
+anims/floating = SubResource( 5 )
+
+[node name="Henry" type="Spatial" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -64.2703, 13.4117, 4.86771 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Henry"]
+mesh = SubResource( 6 )
+material/0 = null
+
+[node name="Jake" type="Spatial" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2.30639, 10.5471, -1.8259 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Jake"]
+mesh = SubResource( 7 )
+material/0 = null
+
+[node name="Spatial" type="Spatial" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7919, 32.7886, 59.5864 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Spatial"]
+mesh = SubResource( 8 )
+material/0 = null

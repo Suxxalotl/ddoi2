@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/alien_death_noise.mp3-af009c4f089b03e46971bedcb29db9f1.mp3str"
+
+[deps]
+
+source_file="res://AudioFiles/alien_death_noise.mp3"
+dest_files=[ "res://.import/alien_death_noise.mp3-af009c4f089b03e46971bedcb29db9f1.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

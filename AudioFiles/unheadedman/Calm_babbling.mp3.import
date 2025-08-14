@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Calm_babbling.mp3-d9ae1485505ccd8e753b391e5e9303e6.mp3str"
+
+[deps]
+
+source_file="res://AudioFiles/unheadedman/Calm_babbling.mp3"
+dest_files=[ "res://.import/Calm_babbling.mp3-d9ae1485505ccd8e753b391e5e9303e6.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Locker room bench
+* source:	https://sketchfab.com/3d-models/locker-room-bench-14a60c19ae654f7aaf75902fb6363029
+* author:	tboiston (https://sketchfab.com/tboiston)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Locker room bench" (https://sketchfab.com/3d-models/locker-room-bench-14a60c19ae654f7aaf75902fb6363029) by tboiston (https://sketchfab.com/tboiston) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

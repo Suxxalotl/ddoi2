@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://noseman/noso (Set animation time to 1.5 and throw in the material) .tscn" type="PackedScene" id=1]
+
+[node name="noso (Set animation time to 15 and throw in the material) " instance=ExtResource( 1 )]

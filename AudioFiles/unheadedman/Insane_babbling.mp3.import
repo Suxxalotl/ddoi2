@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Insane_babbling.mp3-045a62699ff40692abd8235cbf1af2f2.mp3str"
+
+[deps]
+
+source_file="res://AudioFiles/unheadedman/Insane_babbling.mp3"
+dest_files=[ "res://.import/Insane_babbling.mp3-045a62699ff40692abd8235cbf1af2f2.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,73 @@
+[gd_scene load_steps=5 format=2]
+
+[sub_resource type="Shader" id=1]
+code = "shader_type particles;
+
+uniform float angular_spacing = 0.5;
+uniform float outward_amt = 3;
+uniform float min_cloud_size = 0.03;
+uniform float max_cloud_size = 1.0;
+
+float rand_from_seed(in uint seed) {
+  int k;
+  int s = int(seed);
+  if (s == 0)
+    s = 305420679;
+  k = s / 127773;
+  s = 16807 * (s - k * 127773) - 2836 * k;
+  if (s < 0)
+    s += 2147483647;
+  seed = uint(s);
+  return float(seed % uint(65536)) / 65535.0;
+}
+
+uint hash(uint x) {
+  x = ((x >> uint(16)) ^ x) * uint(73244475);
+  x = ((x >> uint(16)) ^ x) * uint(73244475);
+  x = (x >> uint(16)) ^ x;
+  return x;
+}
+
+void vertex(){
+	if(RESTART) {
+		//create some random seeds
+		uint alt_seed_1 = hash(uint(INDEX) + uint(1) + RANDOM_SEED);
+		uint alt_seed_2 = hash(uint(INDEX) + uint(27) + RANDOM_SEED);
+		uint alt_seed_3 = hash(uint(INDEX) + uint(43) + RANDOM_SEED);
+		
+		//position clouds in spiral
+		float pt_index = float(INDEX) + rand_from_seed(alt_seed_1);
+		pt_index = sqrt(pt_index);
+		
+		float x = outward_amt*pt_index*cos(angular_spacing*pt_index + 3.142 * float(sign(INDEX%2-1)));
+		float y = rand_from_seed(alt_seed_2);
+		float z = outward_amt*pt_index*sin(angular_spacing*pt_index + 3.142 * float(sign(INDEX%2-1)));
+		
+		TRANSFORM[3].xyz = vec3(x,y,z);
+		
+		float scale = mix(min_cloud_size,max_cloud_size,1.0-pow(rand_from_seed(alt_seed_3),2));
+		
+		TRANSFORM[0].x *= scale;
+		TRANSFORM[1].y *= scale;
+		TRANSFORM[2].z *= scale;
+		
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id=2]
+shader = SubResource( 1 )
+shader_param/angular_spacing = 10.0
+shader_param/outward_amt = 2.0
+shader_param/min_cloud_size = 1.5
+shader_param/max_cloud_size = 3.0
+
+[sub_resource type="SpatialMaterial" id=8]
+
+[sub_resource type="SphereMesh" id=7]
+material = SubResource( 8 )
+
+[node name="Particles" type="Particles"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -3.19618, 0, 0 )
+amount = 1000
+process_material = SubResource( 2 )
+draw_pass_1 = SubResource( 7 )

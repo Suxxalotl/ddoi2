@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://Spider/ghostfish.tscn" type="PackedScene" id=2]
+
+[sub_resource type="ArrayMesh" id=1]
+
+[node name="ghostfish" instance=ExtResource( 2 )]
+
+[node name="Sphere002" parent="HEAD/Skeleton2" index="2"]
+transform = Transform( 1, 7.45058e-09, 0, -7.45058e-09, 1, 0, 0, 0, 1, 0, 0, 1.12666 )
+mesh = SubResource( 1 )

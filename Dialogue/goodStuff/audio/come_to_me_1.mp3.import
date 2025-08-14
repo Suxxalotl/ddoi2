@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/come_to_me_1.mp3-ba91f5c2b84e5aecfe36cec4bc2712cd.mp3str"
+
+[deps]
+
+source_file="res://Dialogue/goodStuff/audio/come_to_me_1.mp3"
+dest_files=[ "res://.import/come_to_me_1.mp3-ba91f5c2b84e5aecfe36cec4bc2712cd.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

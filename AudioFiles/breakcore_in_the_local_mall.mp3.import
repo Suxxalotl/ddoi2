@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/breakcore_in_the_local_mall.mp3-899bd380f5324a08b25029625f133b30.mp3str"
+
+[deps]
+
+source_file="res://AudioFiles/breakcore_in_the_local_mall.mp3"
+dest_files=[ "res://.import/breakcore_in_the_local_mall.mp3-899bd380f5324a08b25029625f133b30.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

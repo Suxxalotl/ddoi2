@@ -1,0 +1,11 @@
+Model Information:
+* title:	Hand Front Fist
+* source:	https://sketchfab.com/3d-models/hand-front-fist-6327d45995ce45dc8b11905826998b41
+* author:	Replik8 Studios (https://sketchfab.com/replik8)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Hand Front Fist" (https://sketchfab.com/3d-models/hand-front-fist-6327d45995ce45dc8b11905826998b41) by Replik8 Studios (https://sketchfab.com/replik8) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

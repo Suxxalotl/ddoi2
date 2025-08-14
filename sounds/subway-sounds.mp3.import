@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/subway-sounds.mp3-dc4778d87a0676c70a96f42e7b8e2e1b.mp3str"
+
+[deps]
+
+source_file="res://sounds/subway-sounds.mp3"
+dest_files=[ "res://.import/subway-sounds.mp3-dc4778d87a0676c70a96f42e7b8e2e1b.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

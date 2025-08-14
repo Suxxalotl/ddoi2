@@ -1,0 +1,161 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://font/Cristone.ttf" type="DynamicFontData" id=1]
+
+[sub_resource type="DynamicFont" id=1]
+size = 100
+outline_size = 5
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 1 )
+
+[sub_resource type="Animation" id=2]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("game title:rect_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 185, 154 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("credits:rect_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 129, 810 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("thanks:rect_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 45, 621 ) ]
+}
+
+[sub_resource type="Animation" id=3]
+resource_name = "text scroll"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("game title:rect_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 3, 4.5 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 185, 154 ), Vector2( 185, 154 ), Vector2( 155, -168 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("credits:rect_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 3, 12 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 129, 810 ), Vector2( 129, 810 ), Vector2( 142, -904 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("thanks:rect_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 12.5, 14 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 45, 621 ), Vector2( 45, 621 ), Vector2( 58, 132 ) ]
+}
+
+[node name="victory screen" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ColorRect" type="ColorRect" parent="."]
+margin_right = 1025.0
+margin_bottom = 606.0
+color = Color( 0, 0, 0, 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="game title" type="Label" parent="."]
+margin_left = 185.0
+margin_top = 154.0
+margin_right = 887.0
+margin_bottom = 254.0
+custom_fonts/font = SubResource( 1 )
+text = "dont dwell on it"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="thanks" type="Label" parent="."]
+margin_left = 45.0
+margin_top = 621.0
+margin_right = 958.0
+margin_bottom = 824.001
+custom_fonts/font = SubResource( 1 )
+text = "thanks for watching
+us play"
+align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="credits" type="Label" parent="."]
+margin_left = 129.0
+margin_top = 810.0
+margin_right = 2191.0
+margin_bottom = 2661.0
+rect_scale = Vector2( 0.37298, 0.514343 )
+custom_fonts/font = SubResource( 1 )
+text = "Ingeneous idea haver ..................... Jaidan
+main code developper guy ..................... wyatt
+some of the models ..................... jaidan
+most of the models ..................... the internet
+animations ..................... jaidan
+decorations ..................... wyatt
+
+voice talents:
+manic laughter ..................... dominic adolph
+shopkeep ..................... dominic adolph
+all the sfx ..................... dominic adolph
+
+honorable mention:
+james chau
+(he made a model for us but it didnt end up in
+ the final game)
+
+"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "text scroll"
+anims/RESET = SubResource( 2 )
+"anims/text scroll" = SubResource( 3 )

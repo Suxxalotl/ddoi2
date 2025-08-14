@@ -1,0 +1,1583 @@
+[gd_scene load_steps=106 format=2]
+
+[ext_resource path="res://floor_tile.jpg" type="Texture" id=1]
+[ext_resource path="res://Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Enemy.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Map.gd" type="Script" id=4]
+[ext_resource path="res://bencj/scene.TSCN" type="PackedScene" id=5]
+[ext_resource path="res://Spider/scene.tscn" type="PackedScene" id=6]
+[ext_resource path="res://Shelf.tscn" type="PackedScene" id=7]
+[ext_resource path="res://HeadEnemy.tscn" type="PackedScene" id=8]
+[ext_resource path="res://Painting.gd" type="Script" id=9]
+[ext_resource path="res://Paintings/sadspider.jpg" type="Texture" id=10]
+[ext_resource path="res://Seamless wall white paint plaster stucco texture 02.jpg" type="Texture" id=11]
+[ext_resource path="res://headman/scene.tscn" type="PackedScene" id=12]
+[ext_resource path="res://fish/Cube018_Material009_0.tscn" type="PackedScene" id=13]
+[ext_resource path="res://SpacePainting.gd" type="Script" id=14]
+[ext_resource path="res://Guy Favero/guy faverro fella/sphere faverro.tscn" type="PackedScene" id=15]
+[ext_resource path="res://Spiderr.gd" type="Script" id=16]
+[ext_resource path="res://Guy Favero/guy faverro fella/sphere faverro.gd" type="Script" id=17]
+[ext_resource path="res://Paintings/smillingspider.jpg" type="Texture" id=18]
+[ext_resource path="res://Paintings/tunnelvision.jpg" type="Texture" id=19]
+[ext_resource path="res://Paintings/cloudhead.jpg" type="Texture" id=20]
+[ext_resource path="res://Paintings/goblehead.jpg" type="Texture" id=21]
+[ext_resource path="res://Paintings/stretchface.jpg" type="Texture" id=22]
+[ext_resource path="res://Paintings/eyeball.jpg" type="Texture" id=23]
+[ext_resource path="res://Paintings/floathead.jpg" type="Texture" id=24]
+[ext_resource path="res://Paintings/dechead.jpg" type="Texture" id=25]
+[ext_resource path="res://Paintings/loverhead.jpg" type="Texture" id=26]
+[ext_resource path="res://Paintings/meahead.jpg" type="Texture" id=27]
+[ext_resource path="res://Paintings/Boxhead.jpg" type="Texture" id=28]
+[ext_resource path="res://Paintings/s-l225.jpg" type="Texture" id=29]
+[ext_resource path="res://Paintings/cubeye.jpg" type="Texture" id=30]
+[ext_resource path="res://Dialogue/ShopkeepDialogue.tscn" type="PackedScene" id=31]
+[ext_resource path="res://Joe Jogan.gd" type="Script" id=32]
+[ext_resource path="res://bossi.tscn" type="PackedScene" id=33]
+[ext_resource path="res://noseman/Crawler.tscn" type="PackedScene" id=34]
+[ext_resource path="res://Boss Audio.gd" type="Script" id=35]
+[ext_resource path="res://Paintings/fishpaintingg.jpg" type="Texture" id=36]
+[ext_resource path="res://AudioFiles/Laughter.wav" type="AudioStream" id=37]
+[ext_resource path="res://victory Box.gd" type="Script" id=38]
+[ext_resource path="res://AudioFiles/alien_death_noise.mp3" type="AudioStream" id=39]
+
+[sub_resource type="BoxShape" id=10]
+
+[sub_resource type="CubeMesh" id=7]
+
+[sub_resource type="Shader" id=8]
+code = "shader_type spatial;
+
+uniform sampler2D ground;
+uniform float uv_scale = 1.0;
+void fragment(){
+	vec2 uv = UV * uv_scale;
+	vec3 floorr = texture(ground, uv).rgb;
+	
+	 ALBEDO = floorr;
+}"
+
+[sub_resource type="ShaderMaterial" id=9]
+shader = SubResource( 8 )
+shader_param/uv_scale = 150.0
+shader_param/ground = ExtResource( 1 )
+
+[sub_resource type="BoxShape" id=1]
+
+[sub_resource type="Shader" id=17]
+code = "shader_type spatial;
+
+uniform sampler2D ground;
+uniform float uv_scale = 1.0;
+void fragment(){
+	vec2 uv = UV * uv_scale;
+	vec3 floorr = texture(ground, uv).rgb;
+	
+	 ALBEDO = floorr;
+}"
+
+[sub_resource type="ShaderMaterial" id=34]
+shader = SubResource( 17 )
+shader_param/uv_scale = 25.0
+shader_param/ground = ExtResource( 11 )
+
+[sub_resource type="CubeMesh" id=2]
+material = SubResource( 34 )
+
+[sub_resource type="BoxShape" id=5]
+
+[sub_resource type="BoxShape" id=72]
+extents = Vector3( 0.985566, 3.8422, 15.1177 )
+
+[sub_resource type="CapsuleMesh" id=70]
+
+[sub_resource type="BoxShape" id=76]
+
+[sub_resource type="BoxShape" id=21]
+
+[sub_resource type="CubeMesh" id=22]
+
+[sub_resource type="BoxShape" id=67]
+
+[sub_resource type="CubeMesh" id=68]
+
+[sub_resource type="BoxShape" id=14]
+extents = Vector3( 0.208448, 0.269406, 0.218734 )
+
+[sub_resource type="SpatialMaterial" id=73]
+albedo_texture = ExtResource( 36 )
+
+[sub_resource type="QuadMesh" id=74]
+material = SubResource( 73 )
+
+[sub_resource type="BoxShape" id=19]
+
+[sub_resource type="Shader" id=23]
+code = "shader_type spatial;
+
+uniform sampler2D ground;
+uniform float uv_scale = 1.0;
+void fragment(){
+	vec2 uv = UV * uv_scale;
+	vec3 floorr = texture(ground, uv).rgb;
+	
+	 ALBEDO = floorr;
+}"
+
+[sub_resource type="ShaderMaterial" id=24]
+shader = SubResource( 23 )
+shader_param/uv_scale = 15.0
+shader_param/ground = ExtResource( 11 )
+
+[sub_resource type="CubeMesh" id=20]
+material = SubResource( 24 )
+
+[sub_resource type="SpatialMaterial" id=45]
+albedo_texture = ExtResource( 30 )
+
+[sub_resource type="QuadMesh" id=46]
+material = SubResource( 45 )
+
+[sub_resource type="SpatialMaterial" id=41]
+albedo_texture = ExtResource( 20 )
+
+[sub_resource type="QuadMesh" id=42]
+material = SubResource( 41 )
+
+[sub_resource type="SpatialMaterial" id=43]
+albedo_texture = ExtResource( 19 )
+
+[sub_resource type="QuadMesh" id=44]
+material = SubResource( 43 )
+
+[sub_resource type="SpatialMaterial" id=27]
+emission_enabled = true
+emission = Color( 1, 1, 1, 1 )
+emission_energy = 1.0
+emission_operator = 0
+emission_on_uv2 = false
+
+[sub_resource type="CubeMesh" id=28]
+material = SubResource( 27 )
+
+[sub_resource type="SpatialMaterial" id=29]
+emission_enabled = true
+emission = Color( 1, 1, 1, 1 )
+emission_energy = 1.0
+emission_operator = 0
+emission_on_uv2 = false
+
+[sub_resource type="CubeMesh" id=30]
+material = SubResource( 29 )
+
+[sub_resource type="Animation" id=33]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Spider:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( -0.636082, -0.277039, 1.54668 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Spider:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( -73.9624, 90, -90 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Spider:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ true ]
+}
+
+[sub_resource type="Animation" id=31]
+resource_name = "SpiderScurry"
+length = 1.8
+tracks/0/type = "value"
+tracks/0/path = NodePath("Spider:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9, 1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( -0.052948, -0.492041, -1.49911 ), Vector3( -0.0158875, -0.547912, -1.49911 ), Vector3( 0.0825424, -0.707015, -1.49911 ), Vector3( 0.120556, -0.783953, -1.32134 ), Vector3( 0.244464, -0.783952, -1.19836 ), Vector3( 0.350637, -0.78395, -0.800729 ), Vector3( 0.409904, -0.78395, -0.394415 ), Vector3( 0.455404, -0.783949, -0.0215759 ), Vector3( 0.719401, -0.783948, 0.671679 ), Vector3( 0.808041, -0.783947, 1.01363 ), Vector3( 0.808041, -0.645787, 1.37733 ), Vector3( 0.85396, -0.5671, 1.37733 ), Vector3( 0.903023, -0.419235, 1.37733 ), Vector3( 0.922433, -0.279781, 1.37733 ), Vector3( 1.01298, -0.179699, 1.37733 ), Vector3( 1.13264, -0.148061, 1.37733 ), Vector3( 1.13264, -0.148061, 1.51456 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Spider:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9, 1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 78.5469, -42.4143, -76.0375 ), Vector3( 70.3548, -65.0539, -98.155 ), Vector3( 76.7018, -50.6867, -84.2432 ), Vector3( 59.4579, -24.5054, -47.3139 ), Vector3( 23.3585, -18.0305, -26.9022 ), Vector3( -4.29007, -32.2376, 16.4575 ), Vector3( -4.29008, -32.2376, 16.4575 ), Vector3( -2.69406, -59.9442, 10.4749 ), Vector3( -3.62724, -45.2037, 14.0244 ), Vector3( -4.89854, -13.0182, 18.5485 ), Vector3( -60.1092, -18.3082, 37.1141 ), Vector3( -57.7509, 29.6341, -17.3049 ), Vector3( -44.7848, 72.6304, -91.4603 ), Vector3( -70.8767, 35.4787, -55.1672 ), Vector3( -71.7632, -31.1087, 13.7281 ), Vector3( -73.8789, -13.0432, -5.1991 ), Vector3( -73.8789, -13.0432, -5.19909 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Spider:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 1.8 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+
+[sub_resource type="Animation" id=32]
+resource_name = "lightD"
+length = 0.9
+step = 0.05
+tracks/0/type = "value"
+tracks/0/path = NodePath("Spider:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.8, 0.85, 0.9 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( -0.677914, -0.189412, 1.54668 ), Vector3( -0.636082, -0.277039, 1.54668 ), Vector3( -0.57034, -0.520424, 1.54668 ), Vector3( -0.473189, -0.730944, 1.37363 ), Vector3( -0.39494, -0.763116, 0.809727 ), Vector3( -0.34506, -0.763116, 0.417036 ), Vector3( -0.286728, -0.763116, 0.0102577 ), Vector3( -0.180433, -0.763116, -0.473832 ), Vector3( -0.0948594, -0.763116, -1.11275 ), Vector3( -0.0854485, -0.719481, -1.29726 ), Vector3( -0.0760198, -0.675758, -1.48215 ), Vector3( -0.0760181, -0.46898, -1.55369 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Spider:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.8, 0.9 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( -53.962, 90, -90 ), Vector3( -48.7, 90, -90 ), Vector3( -34.647, 90, -90 ), Vector3( -27.5056, 80.5174, -52.5061 ), Vector3( -10.9979, 71.6857, -13.9881 ), Vector3( 0.367598, 60.9979, -2.63582 ), Vector3( 0.443244, 52.8444, -3.17708 ), Vector3( 0.443244, 52.8444, -3.17708 ), Vector3( 0.443244, 52.8444, -3.17708 ), Vector3( 23.0772, 56.3852, 8.37146 ), Vector3( 48.685, 73.8359, 47.0821 ) ]
+}
+
+[sub_resource type="BoxShape" id=35]
+
+[sub_resource type="SpatialMaterial" id=37]
+albedo_texture = ExtResource( 10 )
+
+[sub_resource type="QuadMesh" id=38]
+material = SubResource( 37 )
+
+[sub_resource type="SpatialMaterial" id=39]
+albedo_texture = ExtResource( 18 )
+
+[sub_resource type="QuadMesh" id=40]
+material = SubResource( 39 )
+
+[sub_resource type="SpatialMaterial" id=47]
+albedo_texture = ExtResource( 28 )
+
+[sub_resource type="QuadMesh" id=48]
+material = SubResource( 47 )
+
+[sub_resource type="SpatialMaterial" id=49]
+albedo_texture = ExtResource( 22 )
+
+[sub_resource type="QuadMesh" id=50]
+material = SubResource( 49 )
+
+[sub_resource type="SpatialMaterial" id=51]
+albedo_texture = ExtResource( 21 )
+
+[sub_resource type="QuadMesh" id=52]
+material = SubResource( 51 )
+
+[sub_resource type="SpatialMaterial" id=53]
+albedo_texture = ExtResource( 23 )
+
+[sub_resource type="QuadMesh" id=54]
+material = SubResource( 53 )
+
+[sub_resource type="SpatialMaterial" id=55]
+albedo_texture = ExtResource( 25 )
+
+[sub_resource type="QuadMesh" id=56]
+material = SubResource( 55 )
+
+[sub_resource type="SpatialMaterial" id=57]
+albedo_texture = ExtResource( 27 )
+
+[sub_resource type="QuadMesh" id=58]
+material = SubResource( 57 )
+
+[sub_resource type="SpatialMaterial" id=59]
+albedo_texture = ExtResource( 25 )
+
+[sub_resource type="QuadMesh" id=60]
+material = SubResource( 59 )
+
+[sub_resource type="SpatialMaterial" id=61]
+albedo_texture = ExtResource( 29 )
+
+[sub_resource type="QuadMesh" id=62]
+material = SubResource( 61 )
+
+[sub_resource type="SpatialMaterial" id=63]
+albedo_texture = ExtResource( 26 )
+
+[sub_resource type="QuadMesh" id=64]
+material = SubResource( 63 )
+
+[sub_resource type="SpatialMaterial" id=65]
+albedo_texture = ExtResource( 24 )
+
+[sub_resource type="QuadMesh" id=66]
+material = SubResource( 65 )
+
+[sub_resource type="Environment" id=11]
+ambient_light_color = Color( 0.0745098, 0.0705882, 0.0705882, 1 )
+fog_enabled = true
+fog_color = Color( 0, 0, 0, 1 )
+fog_sun_amount = 1.0
+fog_depth_begin = 1.0
+fog_depth_end = 25.0
+fog_transmit_enabled = true
+fog_transmit_curve = 0.250001
+glow_intensity = 5.48
+
+[sub_resource type="CapsuleShape" id=71]
+radius = 1.45511
+
+[sub_resource type="NavigationMesh" id=12]
+vertices = PoolVector3Array( -2.43247, 0.446698, -0.984591, -2.43247, 0.446698, 5.91541, 2.36753, 0.446698, 5.91541, 2.36753, 0.446698, -0.984591 )
+polygons = [ PoolIntArray( 3, 2, 0 ), PoolIntArray( 0, 2, 1 ) ]
+
+[sub_resource type="BoxShape" id=36]
+extents = Vector3( 2.2815, 1, 3.79585 )
+
+[sub_resource type="CubeMesh" id=75]
+
+[node name="Spatial" type="Spatial"]
+transform = Transform( 17.771, 0, 0, 0, 17.771, 0, 0, 0, 17.771, 0, 0, 0 )
+script = ExtResource( 4 )
+
+[node name="StaticBody" type="StaticBody" parent="."]
+transform = Transform( 10.8, 0, 0, 0, 4e-06, 0, 0, 0, 19.2, -0.170518, 0.093538, 14.512 )
+
+[node name="CollisionShape" type="CollisionShape" parent="StaticBody"]
+transform = Transform( 0.333333, 0, 0, 0, 500, 0, 0, 0, 0.25, 0.0113333, -37.5, -0.6045 )
+shape = SubResource( 10 )
+
+[node name="MeshInstance" type="MeshInstance" parent="StaticBody/CollisionShape"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000510741, -13.1509, -0.000647783 )
+mesh = SubResource( 7 )
+skeleton = NodePath("../../..")
+material/0 = SubResource( 9 )
+
+[node name="Entrance" type="Spatial" parent="."]
+transform = Transform( -2.86747e-08, 0, 0.376, 0, 0.3, 0, -0.656, 0, -1.64355e-08, -1.777, 0.383, 3.571 )
+
+[node name="StaticBody" type="StaticBody" parent="Entrance"]
+transform = Transform( 0.0252688, 0, 9.28849e-09, 0, 0.772551, 0, 8.81105e-10, 0, 0.405341, -1.34627, -0.265549, 1.3681 )
+
+[node name="wall" type="CollisionShape" parent="Entrance/StaticBody"]
+transform = Transform( 1, 0, -5.68434e-14, 0, 1, 0, 2.22045e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Entrance/StaticBody/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Entrance"]
+transform = Transform( 0.0580427, 0, -7.10543e-15, 0, 0.772551, 0, 0, 0, 1.75855, 2.20173, -0.265549, -9.53674e-07 )
+
+[node name="wall2" type="CollisionShape" parent="Entrance/StaticBody2"]
+transform = Transform( 1, 0, 1.13687e-13, 0, 1, 0, 2.22045e-16, 0, 1, 0, 0, 2.38419e-07 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Entrance/StaticBody2/wall2"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Entrance"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, -1.72975 )
+
+[node name="wall4" type="CollisionShape" parent="Entrance/StaticBody3"]
+transform = Transform( 1, 0, 1.13687e-13, 0, 1, 0, -1.11022e-16, 0, 1, 0, 0, 2.38419e-07 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Entrance/StaticBody3/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody4" type="StaticBody" parent="Entrance"]
+transform = Transform( 0.0252688, 0, -5.70669e-09, 0, 0.772551, 0, -5.41338e-10, 0, 0.986912, -1.34627, -0.265549, -0.762327 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Entrance/StaticBody4"]
+shape = SubResource( 5 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Entrance/StaticBody4/CollisionShape"]
+transform = Transform( 1, 0, -5.68434e-14, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+mesh = SubResource( 2 )
+skeleton = NodePath("../../../StaticBody/wall/MeshInstance")
+material/0 = null
+
+[node name="SpotLight2" type="SpotLight" parent="Entrance"]
+transform = Transform( 0.0858162, 3.85647e-09, 3.70883e-09, -8.35206e-09, -0.00308629, 0.196462, 6.45918e-09, -0.149568, -0.00234962, -2.91156, 0.468268, -1.42918 )
+spot_range = 8.61408
+spot_angle = 30.1161
+
+[node name="SpotLight2" type="SpotLight" parent="Entrance/SpotLight2"]
+transform = Transform( 1, 3.14038e-08, 5.54728e-08, -3.22656e-08, 0.999878, 0.0156046, -5.4976e-08, -0.0156046, 0.999878, -6.26093, 0.118753, -0.00550079 )
+spot_range = 8.61408
+spot_angle = 30.1161
+
+[node name="Joe Jogan" type="Area" parent="Entrance"]
+transform = Transform( 0.0521231, 0, -1.80374e-10, 0, 0.241153, 0, -5.49036e-10, 0, 0.0593224, 1.96471, -0.443854, -0.923099 )
+script = ExtResource( 32 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Entrance/Joe Jogan"]
+transform = Transform( 0.0612576, 2.11185, -2.35193e-08, -0.471741, 0.0612576, -1.1819e-08, -7.15908e-08, 1.61055e-07, 1, -4.52574, 1.43051e-06, 0 )
+shape = SubResource( 72 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Entrance/Joe Jogan"]
+transform = Transform( 1, 0, 3.55271e-15, 0, 1, 0, -7.10543e-15, 0, 1, 0, 0, 0 )
+mesh = SubResource( 70 )
+material/0 = null
+
+[node name="canvaslayer" parent="Entrance/Joe Jogan" instance=ExtResource( 31 )]
+
+[node name="victory Box" type="Area" parent="Entrance"]
+script = ExtResource( 38 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Entrance/victory Box"]
+transform = Transform( 0.332288, 0, -3.80857e-09, 0, 1.08634, 0, -1.1593e-08, 0, 0.484301, 1.85052, 0, 2.2305 )
+shape = SubResource( 76 )
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Entrance/victory Box"]
+stream = ExtResource( 39 )
+
+[node name="Store" type="Spatial" parent="."]
+transform = Transform( -2.08503e-08, 0, 0.384, 0, 0.3, 0, -0.477, 0, -1.67852e-08, -2.374, 0.383, 5.523 )
+
+[node name="StaticBody" type="StaticBody" parent="Store"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, 0, 0, 1.75855, -1.34627, -0.265549, 0 )
+
+[node name="wall" type="CollisionShape" parent="Store/StaticBody"]
+transform = Transform( 1, 0, 0, 0, 1, 0, -2.22045e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/StaticBody/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Store"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, -8.88178e-16, 0, 1.75855, 2.17568, -0.265549, 1.43051e-06 )
+
+[node name="wall2" type="CollisionShape" parent="Store/StaticBody2"]
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/StaticBody2/wall2"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Store"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, -0.898549 )
+
+[node name="wall4" type="CollisionShape" parent="Store/StaticBody3"]
+transform = Transform( 1, 0, 0, 0, 1, 0, -1.66533e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/StaticBody3/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="Shelf" parent="Store" instance=ExtResource( 7 )]
+transform = Transform( -7.56145e-09, 0, 0.0364628, 0, 0.0633465, 0, -0.0224713, 0, 1.87796e-09, 3.84821, -0.92657, 3.21607 )
+
+[node name="StaticBody4" type="StaticBody" parent="Store/Shelf"]
+transform = Transform( 4.72755, 0, -8.43707e-07, 0, 2.15263, 0, -5.13659e-06, 0, 27.7343, 3.19885, 2.01426, -0.756317 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Store/Shelf/StaticBody4"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/Shelf/StaticBody4"]
+transform = Transform( 1, 0, 1.77636e-15, 0, 1, 0, -7.10543e-15, 0, 1, 0, 0, 0 )
+mesh = SubResource( 22 )
+material/0 = null
+
+[node name="Shelf2" parent="Store" instance=ExtResource( 7 )]
+transform = Transform( -1.52991e-09, 0, -0.0462549, 0, 0.0692817, 0, 0.0271751, 0, -2.60174e-09, 4.18862, -0.942355, -0.0530353 )
+
+[node name="StaticBody4" type="StaticBody" parent="Store"]
+transform = Transform( 0.16236, 0, 2.66454e-15, 0, 0.16236, 0, 4.44089e-15, 0, 0.16236, 3.30333, -0.852994, 1.20697 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Store/StaticBody4"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/StaticBody4"]
+transform = Transform( 1, 0, 1.77636e-15, 0, 1, 0, -7.10543e-15, 0, 1, 0, 0, 0 )
+mesh = SubResource( 22 )
+material/0 = null
+
+[node name="StaticBody4" type="StaticBody" parent="Store/StaticBody4"]
+transform = Transform( 1.25048, 0, 2.13163e-14, 0, 0.348914, 0, -2.13163e-14, 0, 1.25048, -0.00117874, 0.681726, 0.0596828 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Store/StaticBody4/StaticBody4"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/StaticBody4/StaticBody4"]
+transform = Transform( 1, 0, 1.77636e-15, 0, 1, 0, -7.10543e-15, 0, 1, 0, 0, 0 )
+mesh = SubResource( 22 )
+material/0 = null
+
+[node name="StaticBody6" type="StaticBody" parent="Store"]
+transform = Transform( 0.0708335, 0, -3.52781e-10, 0, 0.244643, 0, -1.0139e-09, 0, 0.0845158, 4.91802, -0.82127, 1.34205 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Store/StaticBody6"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/StaticBody6"]
+transform = Transform( 1, 0, 1.77636e-15, 0, 1, 0, -7.10543e-15, 0, 1, 0, 0, 0 )
+mesh = SubResource( 22 )
+material/0 = null
+
+[node name="StaticBody7" type="StaticBody" parent="Store/StaticBody6"]
+transform = Transform( 0.99044, 0, 1.72841e-10, 0, 1.2062, 0, 4.96776e-10, 0, 0.983735, -0.975723, -5.96046e-06, -1.98144 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Store/StaticBody6/StaticBody7"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/StaticBody6/StaticBody7"]
+transform = Transform( 1, 0, 1.77636e-15, 0, 1, 0, -7.10543e-15, 0, 1, 0, 0, 0 )
+mesh = SubResource( 22 )
+material/0 = null
+
+[node name="StaticBody8" type="StaticBody" parent="Store"]
+transform = Transform( 0.16236, 0, -1.77636e-15, 0, 0.16236, 0, 1.15463e-14, 0, 0.16236, 4.24574, -0.852995, 2.169 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Store/StaticBody8"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/StaticBody8"]
+transform = Transform( 1, 0, 1.77636e-15, 0, 1, 0, -7.10543e-15, 0, 1, 0, 0, 0 )
+mesh = SubResource( 22 )
+material/0 = null
+
+[node name="StaticBody4" type="StaticBody" parent="Store/StaticBody8"]
+transform = Transform( 1.25048, 0, 1.77636e-14, 0, 0.348914, 0, -2.13163e-14, 0, 1.25048, -0.00117874, 0.681726, 0.0596848 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Store/StaticBody8/StaticBody4"]
+shape = SubResource( 21 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/StaticBody8/StaticBody4"]
+transform = Transform( 1, 0, 1.77636e-15, 0, 1, 0, -7.10543e-15, 0, 1, 0, 0, 0 )
+mesh = SubResource( 22 )
+material/0 = null
+
+[node name="StaticBody5" type="StaticBody" parent="Store"]
+transform = Transform( 0.148108, 0, -2.99772e-08, 0, 0.275804, 0, -4.62558e-08, 0, 1, 6.52928, -0.808056, 0.565368 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Store/StaticBody5"]
+shape = SubResource( 67 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Store/StaticBody5"]
+mesh = SubResource( 68 )
+material/0 = null
+
+[node name="Hall" type="Spatial" parent="."]
+transform = Transform( -2.17683e-08, 0, 0.167, 0, 0.3, 0, -0.498, 0, -7.2998e-09, -1.408, 0.383, 5.524 )
+
+[node name="StaticBody" type="StaticBody" parent="Hall"]
+transform = Transform( 0.0580427, 0, 7.10543e-15, 0, 0.772552, 0, -8.88178e-16, 0, 1.75855, -1.28884, -0.265549, 0 )
+
+[node name="wall" type="CollisionShape" parent="Hall/StaticBody"]
+transform = Transform( 1, 0, 1.13687e-13, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Hall/StaticBody/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Hall"]
+transform = Transform( -1.8806e-09, 0, -0.621242, 0, 0.772552, 0, 0.0580427, 0, 1.15926e-08, -0.932358, -0.265549, 1.69934 )
+
+[node name="wall3" type="CollisionShape" parent="Hall/StaticBody2"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.90735e-06 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Hall/StaticBody2/wall3"]
+transform = Transform( 1, 0, 1.13687e-13, 0, 1, 0, 5.55112e-17, 0, 1, 0, 0, 0 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Hall"]
+transform = Transform( -2.42522e-09, 0, -1.50225, 0, 0.772556, 0, 0.0580429, 0, -5.36937e-08, 0.682843, -0.265549, -1.72975 )
+
+[node name="wall4" type="CollisionShape" parent="Hall/StaticBody3"]
+transform = Transform( 1, 0, -1.13687e-13, 0, 1, 0, 0, 0, 1, -1.52588e-05, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Hall/StaticBody3/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="Video" type="Spatial" parent="."]
+transform = Transform( -1.88396e-08, 0, 0.242, 0, 0.3, 0, -0.431, 0, -1.05782e-08, -0.698, 0.383246, 4.793 )
+
+[node name="StaticBody" type="StaticBody" parent="Video"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, -4.44089e-16, 0, 1.75855, -1.34627, -0.265549, 0 )
+
+[node name="wall" type="CollisionShape" parent="Video/StaticBody"]
+transform = Transform( 1, 0, -1.13687e-13, 0, 1, 0, 2.22045e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Video/StaticBody/wall"]
+transform = Transform( 1, 0, 1.13687e-13, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Video"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, -1.77636e-15, 0, 1.75855, 2.19082, -0.265549, 1.05829 )
+
+[node name="wall2" type="CollisionShape" parent="Video/StaticBody2"]
+transform = Transform( 1, 0, -1.13687e-13, 0, 1, 0, 2.22045e-16, 0, 1, 0, 0, -1.19209e-07 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Video/StaticBody2/wall2"]
+transform = Transform( 1, 0, -1.13687e-13, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Video"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, 1.69934 )
+
+[node name="wall3" type="CollisionShape" parent="Video/StaticBody3"]
+transform = Transform( 1, 0, -1.7053e-13, 0, 1, 0, 1.66533e-16, 0, 1, -1.90735e-06, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Video/StaticBody3/wall3"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody4" type="StaticBody" parent="Video"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, -1.73614 )
+
+[node name="wall4" type="CollisionShape" parent="Video/StaticBody4"]
+transform = Transform( 1, 0, -1.7053e-13, 0, 1, 0, 1.66533e-16, 0, 1, -7.62939e-06, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Video/StaticBody4/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="Painting" type="Spatial" parent="Video"]
+transform = Transform( 1.98137, 0, -4.9738e-14, 0, 1.98137, 0, 2.84217e-13, 0, 1.98137, 0.0936708, -0.131115, 1.25394 )
+script = ExtResource( 9 )
+
+[node name="Area" type="Area" parent="Video/Painting"]
+
+[node name="CollisionShape" type="CollisionShape" parent="Video/Painting/Area"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 3.55271e-15, 0, 1, 0, 0, 0 )
+shape = SubResource( 14 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Video/Painting/Area"]
+transform = Transform( -0.34692, 0, -3.03287e-08, 0, 0.34692, 0, 3.03287e-08, 0, -0.34692, 0, 0, 0.193066 )
+mesh = SubResource( 74 )
+skeleton = NodePath("../..")
+material/0 = null
+
+[node name="OmniLight" type="OmniLight" parent="Video/Painting"]
+transform = Transform( 0.065911, 0, -1.77872e-09, 0, 0.0991672, 0, 0, 0, 0.117115, 0, -0.0476328, 0.0916771 )
+omni_range = 7.72163
+omni_attenuation = 2.07053
+
+[node name="scene" parent="Video" instance=ExtResource( 5 )]
+transform = Transform( 0.526335, 0, -8.76809e-09, 0, 0.789328, 0, -1.50721e-08, 0, 0.789328, 0.076335, -0.922971, 0 )
+
+[node name="Men" type="StaticBody" parent="."]
+transform = Transform( -7.6932e-09, 0, 0.08, 0, 0.3, 0, -0.176, 0, -3.49691e-09, -0.417, 0.383, 5.742 )
+
+[node name="wall" type="CollisionShape" parent="Men"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, 0, 0, 1.75855, -1.34627, -0.265549, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Men/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="wall2" type="CollisionShape" parent="Men"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, 0, 0, 1.75855, 2.17568, -0.265549, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Men/wall2"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="wall3" type="CollisionShape" parent="Men"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, 1.69934 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Men/wall3"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="wall4" type="CollisionShape" parent="Men"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, -1.72975 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Men/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="Women" type="StaticBody" parent="."]
+transform = Transform( -4.02145e-09, 0, 0.164, 0, 0.3, 0, -0.092, 0, -7.16867e-09, -0.836, 0.383, 5.885 )
+
+[node name="wall" type="CollisionShape" parent="Women"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, 0, 0, 1.75855, -1.34627, -0.265549, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Women/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="wall2" type="CollisionShape" parent="Women"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, 0, 0, 1.75855, 2.17568, -0.265549, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Women/wall2"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="wall3" type="CollisionShape" parent="Women"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, 1.69934 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Women/wall3"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="wall4" type="CollisionShape" parent="Women"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, -1.72975 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Women/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="Bathroom" type="Spatial" parent="."]
+transform = Transform( -3.97774e-09, 0, 0.163, 0, 0.3, 0, -0.091, 0, -7.12496e-09, -0.832, 0.383, 5.563 )
+
+[node name="StaticBody" type="StaticBody" parent="Bathroom"]
+transform = Transform( 0.0580427, 0, 3.55271e-15, 0, 0.772551, 0, 0, 0, 1.75855, -1.34627, -0.265549, 0 )
+
+[node name="wall" type="CollisionShape" parent="Bathroom/StaticBody"]
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Bathroom/StaticBody/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Bathroom"]
+transform = Transform( 0.0580427, -1.50463e-36, 3.55271e-15, -1.57173e-16, 0.772551, 1.19973e-22, -2.22045e-16, -3.29775e-22, 1.75855, 2.17568, -0.265549, 0 )
+
+[node name="wall2" type="CollisionShape" parent="Bathroom/StaticBody2"]
+transform = Transform( 1, 1.25364e-35, 0, 2.03446e-16, 1, -1.55294e-22, 0, 1.87526e-22, 1, -6.10352e-05, -1.19209e-07, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Bathroom/StaticBody2/wall2"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Bathroom"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420658, -0.265549, 1.69934 )
+
+[node name="wall3" type="CollisionShape" parent="Bathroom/StaticBody3"]
+transform = Transform( 1, 0, 0, 0, 1, 0, -2.77556e-17, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Bathroom/StaticBody3/wall3"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody4" type="StaticBody" parent="Bathroom"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 3.62872, -0.265549, -1.78174 )
+
+[node name="wall4" type="CollisionShape" parent="Bathroom/StaticBody4"]
+transform = Transform( 1, 0, 0, 0, 1, 0, -2.77556e-17, 0, 1, 0, 0, 3.8147e-06 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Bathroom/StaticBody4/wall4"]
+transform = Transform( 1, 0, 2.84217e-14, 0, 1, 0, -2.77556e-17, 0, 1, 0, 0, 0 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="Room 1" type="Spatial" parent="."]
+transform = Transform( 0.505, 0, 0, 0, 0.3, 0, 0, 0, 0.5, -0.432, 0.383, 3.003 )
+
+[node name="StaticBody" type="StaticBody" parent="Room 1"]
+transform = Transform( 0.0264025, 0, 0, 0, 0.77255, 0, 0, 0, 1.43894, -1.3569, -0.265549, 0.493686 )
+
+[node name="wall" type="CollisionShape" parent="Room 1/StaticBody"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.76837e-07 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 1/StaticBody/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Room 1"]
+transform = Transform( 0.0516907, 0, 0, 0, 0.775737, 0, 0, 0, 1.43495, 2.18824, -0.265549, -0.425081 )
+
+[node name="wall2" type="CollisionShape" parent="Room 1/StaticBody2"]
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 1/StaticBody2/wall2"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1.06182, 0, 0, -0.0445259 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Room 1"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 2.08003, -0.265549, 1.69934 )
+
+[node name="wall3" type="CollisionShape" parent="Room 1/StaticBody3"]
+transform = Transform( 1, 0, -2.27374e-13, 0, 1, 0, 1.11022e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 1/StaticBody3/wall3"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody4" type="StaticBody" parent="Room 1"]
+transform = Transform( -0.105347, 0, 1.44269e-07, 0, 0.596835, 0, -4.61367e-09, 0, -0.105347, -2.66363, -0.470699, -1.73847 )
+
+[node name="wall4" type="CollisionShape" parent="Room 1/StaticBody4"]
+transform = Transform( -7.29674e-07, 0, 17.2287, 0, 1.29441, 0, -0.550967, 0, -2.48564e-08, -29.2774, 0.34373, -0.0827751 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 1/StaticBody4/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="block" type="StaticBody" parent="Room 1"]
+transform = Transform( 0.342769, 0, 0, 0, 0.295305, 0, 0, 0, 0.15205, 0, -0.88201, 0 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Room 1/block"]
+shape = SubResource( 19 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 1/block"]
+mesh = SubResource( 20 )
+skeleton = NodePath("../CollisionShape")
+material/0 = null
+
+[node name="SpotLight2" type="SpotLight" parent="Room 1/block"]
+transform = Transform( 0.324931, 0, 2.54264e-15, -1.24168e-15, 3.23453e-08, 0.665373, 0, -0.739974, 2.90844e-08, -0.0248208, 4.54461, -3.8147e-06 )
+light_energy = 0.5
+spot_range = 8.61408
+spot_angle = 30.1161
+
+[node name="block2" type="StaticBody" parent="Room 1"]
+transform = Transform( 0.279518, 0, 0, 0, 0.295305, 0, 0, 0, 0.15205, 1.19755, -0.853265, 0 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Room 1/block2"]
+shape = SubResource( 19 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 1/block2"]
+mesh = SubResource( 20 )
+skeleton = NodePath("../CollisionShape")
+material/0 = null
+
+[node name="SpotLight2" type="SpotLight" parent="Room 1/block2"]
+transform = Transform( 0.324931, 0, 2.54264e-15, -1.24168e-15, 3.23453e-08, 0.665373, 0, -0.739974, 2.90844e-08, -0.0248208, 4.54461, -3.8147e-06 )
+light_energy = 0.5
+spot_range = 8.61408
+spot_angle = 30.1161
+
+[node name="block3" type="StaticBody" parent="Room 1"]
+transform = Transform( -6.16217e-09, 0, 0.0738533, 0, 0.295305, 0, -0.140974, 0, -3.22823e-09, -1.25986, -0.88201, 2.87488 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Room 1/block3"]
+shape = SubResource( 19 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 1/block3"]
+mesh = SubResource( 20 )
+skeleton = NodePath("../CollisionShape")
+material/0 = null
+
+[node name="SpotLight2" type="SpotLight" parent="Room 1/block3"]
+transform = Transform( 0.790048, 7.16731e-23, 1.47435e-15, -1.24168e-15, 3.23456e-08, 0.665367, 0, -1.52347, 7.40609e-08, -0.0603504, 4.54461, 0 )
+light_energy = 0.5
+spot_range = 8.61408
+spot_angle = 30.1161
+
+[node name="Cube018_Material009_0" parent="Room 1/block3" instance=ExtResource( 13 )]
+transform = Transform( -0.000844624, 0.000753167, 1.45445e-10, 5.20817e-11, -1.26195e-10, 0.000955934, 0.000906903, 0.00206225, 2.22832e-10, -0.234168, 1.27989, 0.532001 )
+
+[node name="Room 2" type="Spatial" parent="."]
+transform = Transform( -2.23365e-08, 0, 0.397, 0, 0.3, 0, -0.511, 0, -1.73534e-08, 1.382, 0.383, 3.179 )
+
+[node name="StaticBody" type="StaticBody" parent="Room 2"]
+transform = Transform( 0.0580427, 0, -3.55271e-15, 0, 0.772551, 0, -4.44089e-16, 0, 1.75855, -1.3192, -0.265549, -0.0216157 )
+
+[node name="wall" type="CollisionShape" parent="Room 2/StaticBody"]
+transform = Transform( 1, 0, -5.68434e-14, 0, 1, 0, -6.66134e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 2/StaticBody/wall"]
+transform = Transform( 1, 0, 0, 0, 1, 0, -4.44089e-16, 0, 1, 0, 0, 0 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Room 2"]
+transform = Transform( 0.0580427, -6.25762e-15, -3.55271e-15, 2.36474e-16, 0.772551, 1.08222e-23, 0, 2.30136e-22, 1.75855, 2.17568, -0.265549, -2.38419e-07 )
+
+[node name="wall2" type="CollisionShape" parent="Room 2/StaticBody2"]
+transform = Transform( 1, 1.07811e-13, 5.68434e-14, -3.06095e-16, 1, -1.40085e-23, -4.44089e-16, -1.30867e-22, 1, 1.52588e-05, 0, 1.19209e-07 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 2/StaticBody2/wall2"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Room 2"]
+transform = Transform( -1.73299e-09, 0, -1.19286, 0, 0.772551, 0, 0.0386935, 0, -4.97594e-08, -0.203965, -0.265549, 1.72292 )
+
+[node name="wall3" type="CollisionShape" parent="Room 2/StaticBody3"]
+transform = Transform( 1, 0, 2.27374e-13, 0, 1, 0, -1.66533e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 2/StaticBody3/wall3"]
+transform = Transform( 1, 0, -8.42781e-08, 0, 1, 0, 4.47433e-11, 0, 1.0605, 0, 0, -0.0390577 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="block2" type="StaticBody" parent="Room 2"]
+transform = Transform( 0.104071, 0, 0.0419464, 0, 0.5525, 0, -0.239793, 0, 0.0301389, 0.900264, -0.52247, 0.683215 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Room 2/block2"]
+shape = SubResource( 19 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 2/block2"]
+mesh = SubResource( 20 )
+skeleton = NodePath("../CollisionShape")
+material/0 = null
+
+[node name="block" type="StaticBody" parent="Room 2/block2"]
+transform = Transform( -0.953032, 0, -0.187688, 0, 1, 0, 10.0222, 0, -0.597512, 1.76265, -4.17233e-06, -9.62076 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Room 2/block2/block"]
+shape = SubResource( 19 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 2/block2/block"]
+mesh = SubResource( 20 )
+skeleton = NodePath("../CollisionShape")
+material/0 = null
+
+[node name="Painting" type="Spatial" parent="Room 2"]
+transform = Transform( -0.32058, 0, 1.20889, 0, 1.23946, 0, -0.528587, 0, -1.21469, 0.323616, -0.43513, 0.111558 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 2/Painting"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 2/Painting"]
+transform = Transform( -0.430039, 0.0055711, -2.98023e-07, 0.00352366, 0.375148, 1.82308e-09, 7.45058e-09, 6.40284e-10, -0.430065, -0.0972471, 0, 0.19109 )
+mesh = SubResource( 46 )
+material/0 = null
+
+[node name="Room 3" type="Spatial" parent="."]
+transform = Transform( -1.36817e-08, 0, 0.242, 0, 0.3, 0, -0.313, 0, -1.05782e-08, 1.653, 0.383, -0.042 )
+
+[node name="StaticBody" type="StaticBody" parent="Room 3"]
+transform = Transform( 0.0580427, 0, 3.55271e-15, 0, 0.772551, 0, -4.44089e-16, 0, 1.75855, -1.34627, -0.265549, 0 )
+
+[node name="wall" type="CollisionShape" parent="Room 3/StaticBody"]
+transform = Transform( 1, 0, -5.68434e-14, 0, 1, 0, 2.22045e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 3/StaticBody/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Room 3"]
+transform = Transform( 0.0580427, 0, 3.55271e-15, 0, 0.772551, 0, -4.44089e-16, 0, 1.75855, 2.17568, -0.265549, 0 )
+
+[node name="wall2" type="CollisionShape" parent="Room 3/StaticBody2"]
+transform = Transform( 1, 0, -5.68434e-14, 0, 1, 0, 2.22045e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 3/StaticBody2/wall2"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Room 3"]
+transform = Transform( -2.09252e-09, 0, -1.10378, 0, 0.772549, 0, 0.0580427, 0, -1.50622e-08, 1.12644, -0.265549, 1.72887 )
+
+[node name="wall3" type="CollisionShape" parent="Room 3/StaticBody3"]
+transform = Transform( 1, 0, -2.27374e-13, 0, 1, 0, 1.11022e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 3/StaticBody3/wall3"]
+transform = Transform( 1, 0, 1.13687e-13, 0, 1, 0, 5.55112e-17, 0, 1, 0, 0, 0 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody4" type="StaticBody" parent="Room 3"]
+transform = Transform( -1.97385e-09, 0, -0.94333, 0, 0.772551, 0, 0.0580427, 0, -1.11886e-09, -0.581844, -0.265549, -1.72975 )
+
+[node name="wall4" type="CollisionShape" parent="Room 3/StaticBody4"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 1.11022e-16, 0, 1, 0, 0, -5.96046e-08 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 3/StaticBody4/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="Painting" type="Spatial" parent="Room 3"]
+transform = Transform( -2.93118e-08, 0, -1.53362, 0, 1.23946, 0, 0.670575, 0, -6.70365e-08, -0.976472, -0.112169, 0.194774 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 3/Painting"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 3/Painting"]
+transform = Transform( -0.734095, 0.00951009, -6.4157e-08, 0.0035364, 0.376504, 1.82967e-09, 6.41824e-08, 4.28258e-10, -0.734139, -2.02656e-06, 0, 0.191089 )
+mesh = SubResource( 42 )
+material/0 = null
+
+[node name="Painting2" type="Spatial" parent="Room 3"]
+transform = Transform( -2.92377e-08, 0, 1.54008, 0, 1.23946, 0, -0.66888, 0, -6.7319e-08, 1.80994, -0.112169, 0.194774 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 3/Painting2"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 3/Painting2"]
+transform = Transform( -0.625523, 0.00810356, -2.96065e-08, 0.0035364, 0.376504, 1.82967e-09, 6.78372e-08, 3.8091e-10, -0.734139, -1.90735e-06, 0, 0.191089 )
+mesh = SubResource( 44 )
+material/0 = null
+
+[node name="Hall2" type="Spatial" parent="."]
+transform = Transform( -3.34829e-08, 0, 0.168, 0, 0.3, 0, -0.766, 0, -7.34351e-09, 2.358, 0.383, 1.626 )
+
+[node name="StaticBody" type="StaticBody" parent="Hall2"]
+transform = Transform( 0.0580427, 0, 7.10543e-15, 0, 0.772551, 0, -4.44089e-16, 0, 1.75855, -1.34627, -0.265549, 0 )
+
+[node name="wall" type="CollisionShape" parent="Hall2/StaticBody"]
+transform = Transform( 1, 0, -2.27374e-13, 0, 1, 0, 2.22045e-16, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Hall2/StaticBody/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Hall2"]
+transform = Transform( 0.0580427, 0, 8.88178e-15, 0, 0.772551, 0, 1.77636e-15, 0, 1.75855, 2.17568, -0.265549, -0.031064 )
+
+[node name="wall2" type="CollisionShape" parent="Hall2/StaticBody2"]
+transform = Transform( 1, 0, -2.27374e-13, 0, 1, 0, 2.22045e-16, 0, 1, -4.82798e-06, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Hall2/StaticBody2/wall2"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Hall2"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, 1.69934 )
+
+[node name="wall3" type="CollisionShape" parent="Hall2/StaticBody3"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 2.77556e-16, 0, 1, 0, 0, 5.96046e-08 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Hall2/StaticBody3/wall3"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody4" type="StaticBody" parent="Hall2"]
+transform = Transform( -2.22558e-09, 0, -1.32876, 0, 0.772551, 0, 0.0580427, 0, -2.27048e-08, 0.420658, -0.265549, -1.71077 )
+
+[node name="wall4" type="CollisionShape" parent="Hall2/StaticBody4"]
+transform = Transform( 1, 0, -2.27374e-13, 0, 1, 0, 1.66533e-16, 0, 1, 0, 0, 2.38419e-07 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Hall2/StaticBody4/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="Spiderr" type="Spatial" parent="Hall2"]
+transform = Transform( 1, 0, 8.88178e-16, 0, 1, 0, 1.42109e-14, 0, 1, 0, 0, 0 )
+script = ExtResource( 16 )
+
+[node name="Spider" type="Spatial" parent="Hall2/Spiderr"]
+transform = Transform( 1.012, -6.75485e-09, 0.0266907, -0.290905, -4.79491e-08, 0.0928514, 1.79135e-09, -3.97059, -1.16669e-09, -0.636082, -0.277039, 1.54668 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Hall2/Spiderr/Spider"]
+transform = Transform( 0.0450083, -1.39698e-09, -5.96046e-08, -2.32831e-10, 0.055569, -9.31323e-10, -2.23517e-08, 0, 0.333483, 0, 0, 0 )
+visible = false
+mesh = SubResource( 28 )
+material/0 = null
+
+[node name="MeshInstance2" type="MeshInstance" parent="Hall2/Spiderr/Spider"]
+transform = Transform( 0.0590149, 0.000711309, -0.000979849, 1.02445e-08, 0.0589986, -0.000984169, 3.72529e-08, 1.86265e-09, 0.0587137, 0, 0, 0 )
+visible = false
+mesh = SubResource( 30 )
+material/0 = null
+
+[node name="scene" parent="Hall2/Spiderr/Spider" instance=ExtResource( 6 )]
+transform = Transform( 6.66931e-05, -0.000102553, -4.56605e-13, 3.89464e-12, -2.85477e-12, -0.00011101, 0.000158355, 0.000460008, -1.91758e-11, 0.600263, 1.35377, 2.4759 )
+visible = false
+
+[node name="scene2" parent="Hall2/Spiderr/Spider" instance=ExtResource( 6 )]
+transform = Transform( -0.000244288, -1.35723e-05, -0.000131703, -2.62349e-05, 0.000472202, 1.0335e-10, 0.00109577, 6.08794e-05, -0.000312714, 0.117007, -0.148167, -0.0962539 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Hall2/Spiderr"]
+anims/RESET = SubResource( 33 )
+anims/SpiderScurry = SubResource( 31 )
+anims/lightD = SubResource( 32 )
+
+[node name="Hitbox" type="Area" parent="Hall2/Spiderr"]
+transform = Transform( 0.514258, 1.12517e-08, -0.0463414, 0.00300983, -7.29084e-08, 0.577692, -1.20378e-08, -1.69909, -2.25564e-08, -0.566267, -0.277039, 0.0781136 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Hall2/Spiderr/Hitbox"]
+shape = SubResource( 35 )
+
+[node name="DirectionalLight" type="DirectionalLight" parent="Hall2/Spiderr"]
+transform = Transform( 0.0734614, 2.42488e-09, 1.10608e-09, -6.19153e-09, 0.122962, 0.141646, 5.04319e-09, -0.252939, 0.219574, 0, 3.57628e-07, 0 )
+visible = false
+
+[node name="Hitbox2" type="Area" parent="Hall2/Spiderr"]
+transform = Transform( 0.514258, 1.12517e-08, -0.0463414, 0.00300983, -7.29084e-08, 0.577692, -1.20377e-08, -1.69909, -2.25564e-08, 0.197085, -0.277038, -0.739684 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Hall2/Spiderr/Hitbox2"]
+transform = Transform( 1, -1.06581e-14, 3.72529e-08, -8.52651e-14, 1, -4.44089e-16, 0, 2.07265e-14, 1, -0.0725343, -0.37182, 0.000375867 )
+shape = SubResource( 35 )
+
+[node name="Painting" type="Spatial" parent="Hall2"]
+transform = Transform( 0.569511, 0, -1.47389e-08, 0, 1.23946, 0, -3.93067e-07, 0, 1.98137, 1.17403, -0.192319, 1.20079 )
+script = ExtResource( 14 )
+
+[node name="Area" type="Area" parent="Hall2/Painting"]
+transform = Transform( 1, 0, 1.24756e-07, 0, 1, 0, 2.73615e-08, 0, 0.486634, 0, 0, 0.10794 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Hall2/Painting/Area"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 3.55271e-15, 0, 1, 0, 0, 0 )
+shape = SubResource( 14 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Hall2/Painting/Area"]
+transform = Transform( -0.266909, 0, -1.30611e-08, 0, 0.34692, 0, 6.7866e-08, 0, -0.34692, 0, 0, 0.193066 )
+mesh = SubResource( 38 )
+skeleton = NodePath("../..")
+material/0 = null
+
+[node name="OmniLight" type="OmniLight" parent="Hall2/Painting"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="SpotLight" type="SpotLight" parent="Hall2"]
+transform = Transform( 0.0734614, 6.66134e-16, 5.29396e-23, 0, -1.46411e-08, 0.187571, 0, -0.334949, -2.61448e-08, 1.2541, 0.517451, -0.112478 )
+spot_range = 7.50005
+spot_angle = 22.6978
+
+[node name="SpotLight" type="SpotLight" parent="Hall2/SpotLight"]
+transform = Transform( 1, 0, -2.11758e-22, 0, 1, 1.4914e-22, 0, 1.4914e-22, 1, -8.09099, 0.21587, -0.112478 )
+spot_range = 7.50005
+spot_angle = 22.6978
+
+[node name="SpotLight2" type="SpotLight" parent="Hall2/SpotLight"]
+transform = Transform( 1, 0, -2.11758e-22, 0, 1, 1.4914e-22, 0, 1.4914e-22, 1, -16.8212, 0.21587, -0.112478 )
+spot_range = 7.50005
+spot_angle = 22.6978
+
+[node name="Painting2" type="Spatial" parent="Hall2"]
+transform = Transform( -0.518808, 0, -1.56104e-07, 0, 1.23946, 0, 5.98935e-08, 0, -1.98137, 0.530968, -0.112169, -1.22481 )
+
+[node name="OmniLight" type="OmniLight" parent="Hall2/Painting2"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Hall2/Painting2"]
+transform = Transform( -0.406089, 0, -3.55014e-08, 0, 0.406089, 0, 3.55015e-08, 0, -0.406089, -2.38419e-06, 0, 0.191089 )
+mesh = SubResource( 40 )
+material/0 = null
+
+[node name="Room 4" type="Spatial" parent="."]
+transform = Transform( 0.517, 0, 0, 0, 0.3, 0, 0, 0, 0.276, 0.112, 0.383, -0.342 )
+
+[node name="StaticBody" type="StaticBody" parent="Room 4"]
+transform = Transform( 0.0296333, 0, 0, 0, 0.772551, 0, 0, 0, 0.808336, 2.17568, -0.265549, -1.10383 )
+
+[node name="wall2" type="CollisionShape" parent="Room 4/StaticBody"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -7.62939e-06, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 4/StaticBody/wall2"]
+transform = Transform( 0.897538, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Room 4"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.361879, -0.265549, 1.69026 )
+
+[node name="wall3" type="CollisionShape" parent="Room 4/StaticBody2"]
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 4/StaticBody2/wall3"]
+transform = Transform( 1, 0, 2.27374e-13, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Room 4"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, -1.72975 )
+
+[node name="wall4" type="CollisionShape" parent="Room 4/StaticBody3"]
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 4/StaticBody3/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="Painting" type="Spatial" parent="Room 4"]
+transform = Transform( -2.93118e-08, 0, -1.53362, 0, 1.23946, 0, 0.670575, 0, -6.70365e-08, -0.976472, -0.112169, 0.194774 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 4/Painting"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 4/Painting"]
+transform = Transform( -0.734095, 0.00951009, -6.4157e-08, 0.0035364, 0.376504, 1.82967e-09, 6.41824e-08, 4.28258e-10, -0.734139, -0.097248, 0, 0.191089 )
+mesh = SubResource( 48 )
+material/0 = null
+
+[node name="Painting2" type="Spatial" parent="Room 4"]
+transform = Transform( -0.358575, 0, -2.51026e-07, 0, 1.23946, 0, 3.13476e-08, 0, -2.8714, -0.518216, -0.112169, -1.10565 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 4/Painting2"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 4/Painting2"]
+transform = Transform( -0.734094, 0.00951009, -6.4157e-08, 0.0035364, 0.376504, 1.82967e-09, 6.41824e-08, 4.28258e-10, -0.734139, -0.0972481, 0, 0.191089 )
+mesh = SubResource( 50 )
+material/0 = null
+
+[node name="Painting3" type="Spatial" parent="Room 4"]
+transform = Transform( -0.358575, 0, -2.51026e-07, 0, 1.23946, 0, 3.13476e-08, 0, -2.8714, 0.855179, -0.112169, -1.10565 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 4/Painting3"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 4/Painting3"]
+transform = Transform( -0.734094, 0.00951009, -6.41569e-08, 0.0035364, 0.376504, 1.82967e-09, 6.41824e-08, 4.28258e-10, -0.734139, -0.0972481, 0, 0.191089 )
+mesh = SubResource( 52 )
+material/0 = null
+
+[node name="Painting4" type="Spatial" parent="Room 4"]
+transform = Transform( 0.359432, 0, 0, 0, 1.23946, 0, 0, 0, 2.86944, -0.564808, -0.112169, 1.04312 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 4/Painting4"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 4/Painting4"]
+transform = Transform( -0.734094, 0.00951009, -6.4157e-08, 0.0035364, 0.376504, 1.82967e-09, 6.41824e-08, 4.28258e-10, -0.734139, -0.097248, 0, 0.191089 )
+mesh = SubResource( 54 )
+material/0 = null
+
+[node name="Painting5" type="Spatial" parent="Room 4"]
+transform = Transform( 0.359432, 0, 0, 0, 1.23946, 0, 0, 0, 2.86944, 1.09707, -0.112169, 1.04312 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 4/Painting5"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 4/Painting5"]
+transform = Transform( -0.718137, 0.00930337, -6.27624e-08, 0.00481749, 0.512896, 2.49249e-09, 8.74332e-08, 5.83399e-10, -1.00009, -0.0972478, 0, 0.191089 )
+mesh = SubResource( 56 )
+material/0 = null
+
+[node name="Room 5" type="Spatial" parent="."]
+transform = Transform( 0.517, 0, 0, 0, 0.3, 0, 0, 0, 0.736, -1.719, 0.383, 0.474 )
+
+[node name="StaticBody" type="StaticBody" parent="Room 5"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, 0, 0, 1.75855, -1.34627, -0.265549, 0 )
+
+[node name="wall" type="CollisionShape" parent="Room 5/StaticBody"]
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/StaticBody/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Room 5"]
+transform = Transform( 0.0482198, 0, 0, 0, 0.772551, 0, 0, 0, 0.368809, 2.17568, -0.265549, -1.11584 )
+
+[node name="wall2" type="CollisionShape" parent="Room 5/StaticBody2"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8147e-06, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/StaticBody2/wall2"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Room 5"]
+transform = Transform( -1.39589e-09, 0, -0.967533, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, -0.335904, -0.265549, 1.69934 )
+
+[node name="wall3" type="CollisionShape" parent="Room 5/StaticBody3"]
+transform = Transform( 1, 0, 1.13687e-13, 0, 1, 0, 0, 0, 1, 3.8147e-06, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/StaticBody3/wall3"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody4" type="StaticBody" parent="Room 5"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.03765, 0, -4.98618e-08, 0.420657, -0.265549, -1.77218 )
+
+[node name="wall4" type="CollisionShape" parent="Room 5/StaticBody4"]
+transform = Transform( 1, 0, 1.13687e-13, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/StaticBody4/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody5" type="StaticBody" parent="Room 5"]
+transform = Transform( -2.10776e-09, 0, 0.368809, 0, 0.772551, 0, -0.0482198, 0, -1.61212e-08, 0.311338, -0.265549, -0.449333 )
+
+[node name="wall5" type="CollisionShape" parent="Room 5/StaticBody5"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 4.44089e-16, 0, 1, 9.53674e-07, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/StaticBody5/wall5"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody6" type="StaticBody" parent="Room 5"]
+transform = Transform( -2.10776e-09, 0, 0.368809, 0, 0.772551, 0, -0.0482198, 0, -1.61212e-08, -1.03801, -0.265549, -0.446447 )
+
+[node name="wall6" type="CollisionShape" parent="Room 5/StaticBody6"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 4.44089e-16, 0, 1, 9.53674e-07, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/StaticBody6/wall6"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="Painting" type="Spatial" parent="Room 5"]
+transform = Transform( -2.93118e-08, 0, -1.53362, 0, 1.60065, 0, 0.32204, 0, -3.21938e-08, -0.976473, -0.286715, 0.713677 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 5/Painting"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/Painting"]
+transform = Transform( -0.734094, 0.00951009, -6.4157e-08, 0.0035364, 0.376504, 1.82967e-09, 6.41824e-08, 4.28258e-10, -0.734139, -0.0972478, 0, 0.191089 )
+mesh = SubResource( 58 )
+material/0 = null
+
+[node name="Painting2" type="Spatial" parent="Room 5"]
+transform = Transform( -2.93839e-08, 0, 1.53175, 0, 1.23946, 0, -0.672226, 0, -6.69549e-08, 0.251807, -0.287658, 0.411784 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 5/Painting2"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/Painting2"]
+transform = Transform( -0.336733, 0.00436234, 3.04875e-08, 0.00451993, 0.481217, 2.33853e-09, 9.35719e-08, 3.97875e-10, -0.938316, 0.0118451, 0, 0.191088 )
+mesh = SubResource( 60 )
+material/0 = null
+
+[node name="Painting3" type="Spatial" parent="Room 5"]
+transform = Transform( 1.32638, 0, 0, 0, 1.72559, 0, 0, 0, 1.50588, -0.357967, -0.112169, 1.34909 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 5/Painting3"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/Painting3"]
+transform = Transform( -0.350513, 0.00454085, -3.06335e-08, 0.0035364, 0.376504, 1.82967e-09, 6.41825e-08, 4.28258e-10, -0.734139, -0.00378537, 0, 0.191089 )
+mesh = SubResource( 62 )
+material/0 = null
+
+[node name="Painting4" type="Spatial" parent="Room 5"]
+transform = Transform( -2.93118e-08, 0, -1.53362, 0, 1.23946, 0, 0.670575, 0, -6.70365e-08, -0.976473, -0.163308, -1.09671 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 5/Painting4"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/Painting4"]
+transform = Transform( -0.312559, 0.00404915, -7.00836e-08, 0.00460274, 0.490033, 2.38138e-09, 5.65524e-08, 5.37822e-10, -0.740384, -0.00442982, -0.0292256, 0.19109 )
+mesh = SubResource( 64 )
+material/0 = null
+
+[node name="Painting5" type="Spatial" parent="Room 5"]
+transform = Transform( -3.06871e-08, 0, 1.49684, 0, 1.23946, 0, -0.702039, 0, -6.54288e-08, 1.83067, -0.163308, -1.09671 )
+
+[node name="OmniLight" type="OmniLight" parent="Room 5/Painting5"]
+transform = Transform( 0.13178, 0, 1.59543e-08, 0, 0.151333, 0, -1.77636e-15, 0, 0.0370761, 0, -0.0279626, 0.159068 )
+omni_range = 3.27492
+omni_attenuation = 2.07053
+
+[node name="MeshInstance" type="MeshInstance" parent="Room 5/Painting5"]
+transform = Transform( -0.312559, 0.00404915, -7.00836e-08, 0.00406213, 0.432477, 2.10168e-09, 5.65524e-08, 5.37822e-10, -0.740384, -0.00442982, -0.0292256, 0.19109 )
+mesh = SubResource( 66 )
+material/0 = null
+
+[node name="Patio" type="Spatial" parent="."]
+transform = Transform( 0.58, 0, 0, 0, 0.3, 0, 0, 0, 0.578, -0.611, 0.383, 1.141 )
+
+[node name="StaticBody" type="StaticBody" parent="Patio"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, 0, 0, 1.11973, -1.34627, -0.265549, -0.626536 )
+
+[node name="wall" type="CollisionShape" parent="Patio/StaticBody"]
+transform = Transform( 1, 0, 0, 0, 0.999999, 0, 0, 0, 0.936806, 3.8147e-06, 0, -0.0709057 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Patio/StaticBody/wall"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody2" type="StaticBody" parent="Patio"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, 0, 0, 1.75855, 2.17568, -0.265549, 0 )
+
+[node name="wall2" type="CollisionShape" parent="Patio/StaticBody2"]
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Patio/StaticBody2/wall2"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody3" type="StaticBody" parent="Patio"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.40071, -0.265549, 1.69934 )
+
+[node name="wall3" type="CollisionShape" parent="Patio/StaticBody3"]
+transform = Transform( 1, 0, 2.27374e-13, 0, 1, 0, -1.11022e-16, 0, 1, 0, 0, 5.96046e-08 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Patio/StaticBody3/wall3"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody4" type="StaticBody" parent="Patio"]
+transform = Transform( -2.61855e-09, 0, -1.81499, 0, 0.772551, 0, 0.0580427, 0, -7.68689e-08, 0.420657, -0.265549, -1.72975 )
+
+[node name="wall4" type="CollisionShape" parent="Patio/StaticBody4"]
+transform = Transform( 1, 0, 2.27374e-13, 0, 1, 0, -1.11022e-16, 0, 1, 0, 0, 2.98023e-08 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Patio/StaticBody4/wall4"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="StaticBody5" type="StaticBody" parent="Patio"]
+transform = Transform( 0.0580427, 0, 0, 0, 0.772551, 0, 0, 0, 0.396098, -1.34627, -0.265549, 1.33304 )
+
+[node name="wall5" type="CollisionShape" parent="Patio/StaticBody5"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8147e-06, 0, 0 )
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Patio/StaticBody5/wall5"]
+mesh = SubResource( 2 )
+material/0 = null
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource( 11 )
+
+[node name="Player" parent="." groups=["Persist", "Player"] instance=ExtResource( 2 )]
+transform = Transform( -0.044, 0, -1.15186e-05, 0, 0.0388894, 0, 1.15186e-05, 0, -0.044, -2.25195, 0.164696, 4.88918 )
+
+[node name="CollisionShape2" type="CollisionShape" parent="Player"]
+transform = Transform( 1.21117, 0, 0, 0, -1.97324e-07, -1.21117, 0, 1.21117, -1.97324e-07, 0, 0, 0 )
+shape = SubResource( 71 )
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Player"]
+
+[node name="Navigation" type="Navigation" parent="."]
+
+[node name="NavigationMeshInstance" type="NavigationMeshInstance" parent="Navigation"]
+transform = Transform( 1.2, 0, 0, 0, 1, 0, 0, 0, 1.2, 0.112436, -0.367345, 0.0881997 )
+navmesh = SubResource( 12 )
+
+[node name="StaticBody" type="CSGCombiner" parent="Navigation/NavigationMeshInstance"]
+transform = Transform( 3, 0, 0, 0, 0.002, 0, 0, 0, 4, -0.034, 0.075, 2.418 )
+
+[node name="HeadEnemy" parent="Navigation" groups=["Save"] instance=ExtResource( 8 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.878745, 0.0542737, 3.08579 )
+
+[node name="Enemy4" parent="Navigation" groups=["Enemy", "Enemyzone", "Save"] instance=ExtResource( 3 )]
+transform = Transform( 1.40593, 0, 0, 0, 4.71197, 0, 0, 0, 1.76703, 1.14266, 0.104329, 2.4322 )
+
+[node name="Enemy5" parent="Navigation" groups=["Enemy", "Enemyzone", "Save"] instance=ExtResource( 3 )]
+transform = Transform( 1.34235, 0, 0, 0, 4.71197, 0, 0, 0, 1.76703, 1.78862, 0.107327, 3.50576 )
+
+[node name="Enemy2" parent="Navigation" groups=["Enemy", "Enemyzone", "Save"] instance=ExtResource( 3 )]
+transform = Transform( 1.13376, 0, 0, 0, 4.71197, 0, 0, 0, 1.89209, -0.716381, 0.191706, 4.9394 )
+
+[node name="unheaded" parent="Navigation" instance=ExtResource( 12 )]
+transform = Transform( 2.07366e-05, 0, -0.049, 0, 0.045, 0, 0.027, 0, 3.76331e-05, -0.766304, 0.388583, 5.52595 )
+
+[node name="sphere faverro" parent="Navigation" instance=ExtResource( 15 )]
+transform = Transform( -0.00262062, 0, -0.0506798, 0, 0.0548867, 0, 0.0504764, 0, -0.00074987, -1.27075, 0.26732, -0.319065 )
+script = ExtResource( 17 )
+
+[node name="hitbox" type="Area" parent="Navigation/sphere faverro"]
+transform = Transform( 3.64087, 0, 0.0158889, 0, 1, 0, 0.0553051, 0, 4.70959, -0.0206103, 0, -1.38735 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Navigation/sphere faverro/hitbox"]
+shape = SubResource( 36 )
+
+[node name="bossi" parent="Navigation" instance=ExtResource( 33 )]
+transform = Transform( 0.00242337, 0.00168904, -0.0594962, 0.000184696, 0.0595449, 0.00169795, 0.0595198, -0.000253543, 0.00241714, -0.432349, 0.177824, 1.07509 )
+
+[node name="Boss Audio" type="AudioStreamPlayer3D" parent="Navigation/bossi"]
+transform = Transform( -0.102109, 0.00292887, 0.939097, 0.0270845, 0.944249, -1.32245e-08, -0.93871, 0.0269256, -0.102151, 1.41578, -2.78772, -0.213809 )
+stream = ExtResource( 37 )
+unit_db = 12.0
+script = ExtResource( 35 )
+
+[node name="MeshInstance" type="MeshInstance" parent="."]
+transform = Transform( 4.78398, 0, 0, 0, 0.0673633, 0, 0, 0, 4.78398, 0, 0.596084, 3.25656 )
+mesh = SubResource( 75 )
+material/0 = null
+
+[node name="Crawler" parent="." instance=ExtResource( 34 )]
+transform = Transform( -0.0148433, 0, 0.000243282, 0, 0.0148453, 0, -0.000243282, 0, -0.0148433, -1.53134, 0.233966, 3.49346 )
+
+[connection signal="body_entered" from="Entrance/victory Box" to="Entrance/victory Box" method="_on_victory_Box_body_entered"]
+[connection signal="bossKill" from="Entrance/victory Box" to="Navigation/bossi" method="_on_victory_Box_bossKill"]
+[connection signal="finished" from="Entrance/victory Box/AudioStreamPlayer" to="Entrance/victory Box" method="_on_AudioStreamPlayer_finished"]
+[connection signal="chaseStarted" from="Navigation/bossi" to="Navigation/sphere faverro" method="_on_bossi_chaseStarted"]
+[connection signal="chaseStarted" from="Navigation/bossi" to="Navigation/bossi/Boss Audio" method="_on_bossi_chaseStarted"]

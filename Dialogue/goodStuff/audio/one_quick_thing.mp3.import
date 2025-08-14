@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/one_quick_thing.mp3-89d508d557585a5ad9343c144d7cd31e.mp3str"
+
+[deps]
+
+source_file="res://Dialogue/goodStuff/audio/one_quick_thing.mp3"
+dest_files=[ "res://.import/one_quick_thing.mp3-89d508d557585a5ad9343c144d7cd31e.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

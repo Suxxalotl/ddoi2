@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://HeadEnemy.gd" type="Script" id=1]
+
+[sub_resource type="CapsuleMesh" id=1]
+
+[sub_resource type="CapsuleShape" id=2]
+
+[sub_resource type="CapsuleMesh" id=3]
+
+[sub_resource type="CapsuleShape" id=4]
+
+[node name="KinematicBody" type="KinematicBody"]
+script = ExtResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="."]
+transform = Transform( 0.0136729, 0, 0, 0, 0.0882509, 0, 0, 0, 0.0150133, 0, 0.0897059, -0.000275909 )
+mesh = SubResource( 1 )
+skeleton = NodePath("")
+material/0 = null
+
+[node name="CollisionShape" type="CollisionShape" parent="."]
+transform = Transform( 0.0136729, 0, 0, 0, 0.0882509, 0, 0, 0, 0.0150133, 0, 0.0897059, -0.000275909 )
+shape = SubResource( 2 )
+
+[node name="Head" type="KinematicBody" parent="."]
+transform = Transform( 6.16722, 0, 0, 0, 0.322922, 0, 0, 0, 1, 0.0487213, 0.194457, 0 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Head"]
+transform = Transform( 0.0136729, 0, 0, 0, 0.0882509, 0, 0, 0, 0.0150133, 0, 0.0897059, -0.000275909 )
+mesh = SubResource( 3 )
+skeleton = NodePath("")
+material/0 = null
+
+[node name="CollisionShape" type="CollisionShape" parent="Head"]
+transform = Transform( 0.0136729, 0, 0, 0, 0.0882509, 0, 0, 0, 0.0150133, 0, 0.0897059, -0.000275909 )
+shape = SubResource( 4 )
+
+[node name="Timer" type="Timer" parent="Head"]
+autostart = true

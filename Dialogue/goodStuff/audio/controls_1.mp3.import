@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/controls_1.mp3-5fb9b90e9b900502fbea518cbb13c630.mp3str"
+
+[deps]
+
+source_file="res://Dialogue/goodStuff/audio/controls_1.mp3"
+dest_files=[ "res://.import/controls_1.mp3-5fb9b90e9b900502fbea518cbb13c630.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

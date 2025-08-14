@@ -1,0 +1,262 @@
+[gd_scene load_steps=31 format=2]
+
+[ext_resource path="res://Particles.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://fish/Cube018_Material009_0.tscn" type="PackedScene" id=3]
+[ext_resource path="res://fish/fish.gd" type="Script" id=4]
+[ext_resource path="res://FishWorld.gd" type="Script" id=5]
+[ext_resource path="res://cat/138613-black-vector-explosion-smoke-free-clipart-hq.png" type="Texture" id=6]
+[ext_resource path="res://cat/small-archival-canvas-19427-19824-fm400.jpg" type="Texture" id=7]
+[ext_resource path="res://Timer.gd" type="Script" id=8]
+[ext_resource path="res://Player2.gd" type="Script" id=9]
+[ext_resource path="res://KillSwitch.gd" type="Script" id=10]
+[ext_resource path="res://fish_PNG25089.png" type="Texture" id=11]
+[ext_resource path="res://Fishrelease.gd" type="Script" id=12]
+[ext_resource path="res://PaintignFish.gd" type="Script" id=13]
+
+[sub_resource type="CylinderShape" id=14]
+
+[sub_resource type="ConvexPolygonShape" id=17]
+points = PoolVector3Array( -196.503, -73.9182, -13.5346, -391.662, -142.549, -293.442, -391.637, -125.522, -293.582, -739.901, -71.9756, -98.8476, -237.519, -285.368, -19.6678, -120.518, -4.47059, -249.187, -289.758, -255.471, -294.182, -491.069, -89.7837, 55.0792, -202.142, 23.6557, -7.75254, -710.247, -71.9756, -264.656, -142.576, -264.142, -249.652, -260.167, 10.8679, -294.182, -739.901, -54.1989, -104.788, -232.188, -222.281, 14.3099, -106.128, -95.6989, -264.62, -639.215, -83.8059, -288.348, -739.901, -71.9756, -235.023, -485.176, -101.614, 61.0552, -215.071, -17.3127, 14.2674, -106.128, -83.8685, -240.928, -189.072, -291.087, -211.296, -162.084, -188.477, -282.99, -219.308, -245.876, -13.4616, -244.564, -272.789, 2.24644, -218.726, 4.95273, -294.218, -151.311, 17.4592, -173.845, -189.907, 18.4187, -18.8763, -724.588, -63.5502, -229.444, -420.099, -107.529, 55.0792, -248.379, -255.471, -294.182, -144.725, -245.896, -214.216, -733.946, -77.8908, -104.788, -120.752, -4.56885, -214.532, -120.204, -44.7327, -272.399, -138.788, -228.756, -271.703, -168.205, -280.019, -185.367, -214.085, -91.1656, 14.9019, -224.264, 14.2838, 0.73808, -118.039, -190.341, -264.62, -178.329, 24.2368, -76.4147, -127.419, -91.0581, -277.399, -224.558, -280.686, -24.7244, -236.744, -257.284, 9.40754, -126.628, 6.86645, -231.737, -698.398, -77.8908, -270.596, -196.207, -16.4354, -1.91167, -209.325, 5.49091, 8.56116, -243.973, 17.562, -45.1933, -262.539, -267.167, -2.59099, -149.933, -269.109, -254.626, -668.806, -77.8908, -282.407, -208.202, -171.239, -13.6463, -385.823, -79.7977, -293.94, -112.827, -26.9071, -261.554, -167.777, -286.09, -208.429, -467.371, -101.614, 61.0552, -237.851, -239.425, 14.3586, -184.291, 6.78175, -30.4804, -185.404, -102.63, -288.404, -219.796, -142.596, 14.8925, -143.948, -263.491, -231.731, -113.521, -15.5862, -232.295, -161.883, -280.34, -237.192, -733.946, -77.8908, -116.634 )
+
+[sub_resource type="BoxShape" id=25]
+
+[sub_resource type="CubeMesh" id=26]
+
+[sub_resource type="ParticlesMaterial" id=27]
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3( 0, 0, 0 )
+initial_velocity = 19.61
+angular_velocity = 310.59
+
+[sub_resource type="SpatialMaterial" id=28]
+flags_transparent = true
+params_diffuse_mode = 3
+params_billboard_mode = 1
+params_billboard_keep_scale = true
+albedo_texture = ExtResource( 11 )
+
+[sub_resource type="QuadMesh" id=29]
+material = SubResource( 28 )
+
+[sub_resource type="ProceduralSky" id=3]
+sky_top_color = Color( 1, 0.917647, 0.662745, 1 )
+sky_horizon_color = Color( 0.945098, 0.917647, 0.827451, 1 )
+ground_bottom_color = Color( 0.839216, 0.827451, 0.717647, 1 )
+ground_horizon_color = Color( 0.654902, 0.647059, 0.584314, 1 )
+
+[sub_resource type="Environment" id=4]
+background_mode = 2
+background_sky = SubResource( 3 )
+
+[sub_resource type="Animation" id=10]
+resource_name = "Fiswh"
+length = 4.0
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Fishman:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.6, 0.9, 1.1, 1.2, 1.3, 1.4, 1.6, 2, 2.3, 2.6, 3.1, 3.4, 3.7, 4 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( -0.0911269, 7.47756, 47.2612 ), Vector3( -0.0911269, 18.5576, 30.2511 ), Vector3( -0.0911269, 21.1842, 16.9137 ), Vector3( -0.0911269, 15.7436, 9.63374 ), Vector3( -0.0911269, -6.01859, -19.486 ), Vector3( -0.0911269, -1.85128, -37.8483 ), Vector3( -7.81732, 1.82846, -47.8426 ), Vector3( -16.4651, 1.82846, -47.8426 ), Vector3( -21.5805, 1.82846, -47.8426 ), Vector3( -29.4064, 1.82846, -47.8426 ), Vector3( -35.7949, 1.82846, -48.7363 ), Vector3( -44.0614, 1.82846, -19.0942 ), Vector3( -44.0614, 3.05911, 1.59633 ), Vector3( -33.9395, 4.03173, 22.3149 ), Vector3( -20.2908, 4.03173, 55.8846 ), Vector3( -7.99934, 5.41007, 64.3722 ), Vector3( 4.07101, 6.18538, 57.9556 ), Vector3( -0.0911269, 7.47756, 47.2612 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Fishman:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.6, 0.9, 1.1, 1.2, 1.3, 1.4, 1.6, 2, 2.3, 2.6, 3.1, 3.4, 3.7, 4 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( -70.5335, -5.15589, 93.1984 ), Vector3( -76.949, 6.83496, 80.5327 ), Vector3( -89.527, 6.835, 80.533 ), Vector3( -78.542, 154.978, -68.2835 ), Vector3( -55.4326, 179.901, -92.5505 ), Vector3( -82.1572, 0.412625, 86.959 ), Vector3( -82.1572, 25.9766, 86.959 ), Vector3( -82.1572, 51.3866, 86.959 ), Vector3( -82.1572, 74.2566, 86.959 ), Vector3( -82.1572, 96.2866, 86.959 ), Vector3( -82.1572, 117.602, 86.959 ), Vector3( -82.1572, 165.132, 86.959 ), Vector3( -82.1572, 175.826, 86.959 ), Vector3( -82.157, 210, 86.959 ), Vector3( -82.157, 210, 86.959 ), Vector3( -77.508, 237.15, 89.455 ), Vector3( -74.893, 290, 90.859 ), Vector3( -70.534, 365, 93.198 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Spatial:translation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.6, 0.9, 1.1, 1.2, 1.3, 1.4, 1.6, 2, 2.3, 3.1, 3.4, 4 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 4.2822, 5.6341, 57.3616 ), Vector3( 4.12258, 17.4913, 40.6761 ), Vector3( 3.62079, 22.6641, 27.5435 ), Vector3( 3.62079, 18.9759, 19.8535 ), Vector3( 3.41237, 1.74423, -12.2697 ), Vector3( 3.62636, -0.974461, -27.3658 ), Vector3( 0.318416, 2.22753, -39.7416 ), Vector3( -6.40399, 1.83383, -44.8332 ), Vector3( -10.3404, 1.98724, -48.7474 ), Vector3( -18.99, 2.23561, -52.9866 ), Vector3( -28.6672, 2.3963, -57.1124 ), Vector3( -44.6729, 2.4248, -30.3329 ), Vector3( -47.3327, 3.74923, -10.1626 ), Vector3( -28.4965, 4.63623, 49.2046 ), Vector3( -19.3616, 4.96885, 62.3888 ), Vector3( 5.81514, 6.20812, 56.4182 ) ]
+}
+
+[sub_resource type="Animation" id=11]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Fishman:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( -0.0911269, 18.5576, 30.2511 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Fishman:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( -76.949, -3.47752e-05, 80.5327 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Spatial:translation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( -283.347, -130.109, 23.1941 ) ]
+}
+
+[sub_resource type="SpatialMaterial" id=22]
+params_billboard_keep_scale = true
+albedo_texture = ExtResource( 7 )
+
+[sub_resource type="PlaneMesh" id=23]
+material = SubResource( 22 )
+
+[sub_resource type="BoxShape" id=24]
+extents = Vector3( 1.23278, 0.569398, 1 )
+
+[sub_resource type="ParticlesMaterial" id=19]
+emission_shape = 1
+emission_sphere_radius = 7.28
+
+[sub_resource type="SpatialMaterial" id=20]
+flags_transparent = true
+params_billboard_mode = 1
+params_billboard_keep_scale = true
+albedo_texture = ExtResource( 6 )
+
+[sub_resource type="QuadMesh" id=21]
+material = SubResource( 20 )
+
+[node name="Node3D" type="Spatial"]
+script = ExtResource( 5 )
+
+[node name="StaticBody" type="StaticBody" parent="."]
+transform = Transform( 317.905, 0, 0, 0, 0.242064, 0, 0, 0, 396.972, -1.17782, 0.436346, 0.518816 )
+
+[node name="CollisionShape" type="CollisionShape" parent="StaticBody"]
+transform = Transform( 0.278288, 0, 0, 0, 0.343353, 0, 0, 0, 0.223876, 0, 0, 0 )
+shape = SubResource( 14 )
+
+[node name="Player" parent="." groups=["Player"] instance=ExtResource( 2 )]
+transform = Transform( 0.0142624, 0, 0, 0, 0.0269286, 0, 0, 0, 0.0203676, 42.4583, 7.08301, 5.73687 )
+script = ExtResource( 9 )
+
+[node name="OmniLight2" type="OmniLight" parent="Player"]
+transform = Transform( 1.27307, 0, 0, 0, 1.40516, 0, 0, 0, 1.28302, 0, -0.0361767, 0.10545 )
+light_color = Color( 1, 0.878431, 0.623529, 1 )
+light_energy = 2.781
+omni_range = 3.72072
+
+[node name="Spatial" type="Spatial" parent="."]
+transform = Transform( -0.372054, 0.00311313, -0.0286162, -0.0266308, 0.103579, 0.357512, 0.0109255, 0.358489, -0.103049, -283.347, -130.109, 23.1941 )
+
+[node name="Fishman" parent="." instance=ExtResource( 3 )]
+transform = Transform( 0.00594127, -0.0356284, -4.95061e-09, 0.00804554, 0.00134164, 0.0351874, -0.0347081, -0.0057878, 0.00815665, -0.0911269, 18.5576, 30.2511 )
+script = ExtResource( 4 )
+
+[node name="Hitbox" type="Area" parent="Fishman"]
+transform = Transform( 1.65232, 2.68221e-07, -2.98023e-08, 1.49012e-07, 1.65232, -3.35276e-08, 8.34465e-07, 4.84288e-08, 1.65232, 276.556, 79.7685, 133.635 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Fishman/Hitbox"]
+transform = Transform( 1, 0, -1.49012e-08, 2.98023e-08, 1, 0, -2.98023e-08, 0, 1, 0, 0, 0 )
+shape = SubResource( 17 )
+
+[node name="StaticBody" type="StaticBody" parent="Fishman" groups=["Enemy"]]
+transform = Transform( 2.10125, 0, -1.78814e-07, -2.98023e-08, 2.10125, -2.98023e-08, 5.36442e-07, 0, 2.10125, -279.73, -128.505, 16.9321 )
+script = ExtResource( 10 )
+
+[node name="CollisionShape" type="CollisionShape" parent="Fishman/StaticBody"]
+transform = Transform( 1, 0, -1.49012e-08, -1.49012e-08, 1, -3.72529e-09, 2.98023e-08, 0, 1, 0, 0, 0 )
+shape = SubResource( 25 )
+
+[node name="MeshInstance" type="MeshInstance" parent="Fishman/StaticBody"]
+transform = Transform( 1, 0, -2.98023e-08, -2.98023e-08, 1, -7.45058e-09, 4.47035e-08, 0, 1, 0, 0, 0 )
+mesh = SubResource( 26 )
+skeleton = NodePath("../CollisionShape")
+material/0 = null
+
+[node name="Timer" type="Timer" parent="Fishman/StaticBody"]
+wait_time = 6.0
+one_shot = true
+script = ExtResource( 8 )
+
+[node name="Fishrelease" type="Particles" parent="Fishman"]
+transform = Transform( -1.90594, -4.60939, -27.2322, -1.10936, 27.2877, -4.54114, 27.5972, 0.778576, -2.06326, -351.899, -61.2392, -150.881 )
+emitting = false
+amount = 1000
+lifetime = 6.0
+one_shot = true
+process_material = SubResource( 27 )
+draw_pass_1 = SubResource( 29 )
+script = ExtResource( 12 )
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource( 4 )
+
+[node name="Particles2" parent="." instance=ExtResource( 1 )]
+transform = Transform( 2.4082, 0, 0, 0, 2.4082, 0, 0, 0, 2.4082, -0.95957, -8.78371, -5.36442e-07 )
+amount = 500
+visibility_aabb = AABB( -54.313, -8.82795, -55.6278, 108.626, 17.6559, 111.256 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/Fiswh = SubResource( 10 )
+anims/RESET = SubResource( 11 )
+
+[node name="RigidBody" type="Spatial" parent="."]
+transform = Transform( -1.00521e-07, 0, -2.29965, 0, 2.29965, 0, 2.29965, 0, -1.00521e-07, 43.1501, 1.54076, 0 )
+script = ExtResource( 13 )
+
+[node name="Area" type="Area" parent="RigidBody"]
+
+[node name="MeshInstance" type="MeshInstance" parent="RigidBody/Area"]
+transform = Transform( 0.386305, 3.25527e-16, 1.42109e-14, -4.02631e-17, 0.961869, 9.90999e-23, 0, 2.98023e-08, 0.482109, 4.40451e-09, -0.902328, 0.100763 )
+mesh = SubResource( 23 )
+skeleton = NodePath("../..")
+material/0 = null
+
+[node name="CollisionShape" type="CollisionShape" parent="RigidBody/Area"]
+transform = Transform( 1, -4.44089e-16, 1.06581e-14, -1.14984e-15, 1, 2.56533e-22, -7.10543e-15, 3.15544e-30, 1.248, 9.26678e-09, -0.32125, 0.212 )
+shape = SubResource( 24 )
+
+[node name="Particles" type="Particles" parent="RigidBody"]
+transform = Transform( 2.47006e-05, 0.00196294, -0.070811, -0.000891053, -0.0708055, -0.00196309, -0.0708326, 0.000891393, 7.65133e-09, 0.145675, -0.576187, -0.0557785 )
+amount = 50
+lifetime = 0.5
+visibility_aabb = AABB( -152.772, -4, -119.837, 305.544, 8, 239.674 )
+process_material = SubResource( 19 )
+draw_pass_1 = SubResource( 21 )
+
+[connection signal="input_event" from="StaticBody" to="Player" method="_on_StaticBody_input_event"]
+[connection signal="grab" from="Fishman" to="Player" method="_on_Fishman_grab"]
+[connection signal="deadfish" from="Fishman/StaticBody" to="." method="_on_StaticBody_deadfish"]
+[connection signal="deadfish" from="Fishman/StaticBody" to="Fishman/StaticBody/Timer" method="_on_StaticBody_deadfish"]
+[connection signal="deadfish" from="Fishman/StaticBody" to="Fishman/Fishrelease" method="_on_StaticBody_deadfish"]
+[connection signal="oncetry" from="Fishman/StaticBody" to="Fishman/StaticBody" method="_on_StaticBody_oncetry"]
+[connection signal="timeout" from="Fishman/StaticBody/Timer" to="Player" method="_on_Timer_timeout"]
+[connection signal="timeout" from="Fishman/StaticBody/Timer" to="Fishman" method="_on_Timer_timeout"]

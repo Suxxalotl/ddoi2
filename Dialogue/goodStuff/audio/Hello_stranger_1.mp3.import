@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Hello_stranger_1.mp3-f9bfa58cab8c9947a9a93ff96cb442f6.mp3str"
+
+[deps]
+
+source_file="res://Dialogue/goodStuff/audio/Hello_stranger_1.mp3"
+dest_files=[ "res://.import/Hello_stranger_1.mp3-f9bfa58cab8c9947a9a93ff96cb442f6.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0
